@@ -1,0 +1,23 @@
+# Secrets (Stripe, SMTP, passwords) — never commit
+.env
+
+# Composer dependencies (run: composer install)
+vendor/
+
+# Ticket database, sales and error logs
+logs/*
+!logs/.gitkeep
+
+# Photos uploaded by the client from the admin area
+uploads/galerie/*
+!uploads/galerie/index.php
+
+# Dev-only test scripts
+payment/test_*.php
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

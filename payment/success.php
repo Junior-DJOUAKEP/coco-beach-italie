@@ -1,8 +1,44 @@
 <?php
 require_once '../config.php';
+require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/lib/process_ticket.php';
+
 $current_page = '';
 $page_title   = 'Paiement réussi';
-$order = $_SESSION['pending_order'] ?? null;
+$order      = $_SESSION['pending_order'] ?? null;
+$session_id = $_GET['session_id'] ?? null;
+$ticket_code = null;
+$process_error = null;
+
+if ($session_id) {
+    try {
+        \Stripe\Stripe::setApiKey(STRIPE_SECRET_KEY);
+        $stripe_session = \Stripe\Checkout\Session::retrieve($session_id);
+
+        if ($stripe_session->payment_status === 'paid') {
+            $metadata = $stripe_session->metadata;
+
+            $ticket_data = [
+                'session_id'  => $session_id,
+                'prenom'      => $metadata->prenom      ?? ($order['prenom']      ?? ''),
+                'nom'         => $metadata->nom          ?? ($order['nom']          ?? ''),
+                'email'       => $stripe_session->customer_email ?? ($order['email'] ?? ''),
+                'telephone'   => $metadata->telephone   ?? ($order['telephone']   ?? ''),
+                'ticket_type' => $metadata->ticket_type ?? ($order['ticket_type'] ?? 'journee'),
+                'quantity'    => (int)($metadata->quantity ?? ($order['quantity'] ?? 1)),
+                'amount'      => $stripe_session->amount_total,
+            ];
+
+            // Enrich $order pour l'affichage
+            $order = array_merge($order ?? [], $ticket_data);
+
+            $ticket_code = process_confirmed_payment($ticket_data);
+        }
+    } catch (\Exception $e) {
+        $process_error = $e->getMessage();
+    }
+}
+
 unset($_SESSION['pending_order']);
 include '../includes/header.php';
 ?>
@@ -19,7 +55,7 @@ include '../includes/header.php';
       $rows = [
         ['Nom',          htmlspecialchars(($order['prenom']??'').' '.($order['nom']??''))],
         ['Email',        htmlspecialchars($order['email']??'')],
-        ['Billet',       ($order['ticket_type']??'')==='full' ? 'Entrée Toute la Journée' : 'Entrée Journée'],
+        ['Billet',       (function($t){ if($t==='full') return 'Entrée Toute la Journée'; if($t==='vip') return 'Accès Soirée'; return 'Entrée Journée'; })($order['ticket_type']??'')],
         ['Quantité',     ($order['quantity']??1).' billet(s)'],
         ['Total payé',   (($order['amount']??0)/100).'€'],
         ['Événement',    '25 juillet 2026 — Parma'],
@@ -33,14 +69,24 @@ include '../includes/header.php';
     </div>
     <?php endif; ?>
 
+    <?php if ($ticket_code): ?>
+    <div style="background:linear-gradient(135deg,var(--brown-dark),var(--brown));border-radius:20px;padding:28px;margin-bottom:24px">
+      <div style="font-size:32px;margin-bottom:12px">🎟</div>
+      <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:#fff;margin-bottom:12px">VOTRE CODE D'ENTRÉE</h3>
+      <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:16px;font-size:28px;font-weight:900;letter-spacing:6px;color:#fff;font-family:monospace;margin-bottom:12px"><?= htmlspecialchars($ticket_code) ?></div>
+      <p style="color:rgba(255,255,255,0.7);font-size:13px">Votre billet PDF a également été envoyé par email.<br>
+      <strong style="color:var(--orange-light)">Pensez à vérifier vos spams.</strong></p>
+    </div>
+    <?php else: ?>
     <div style="background:linear-gradient(135deg,var(--brown-dark),var(--brown));border-radius:20px;padding:28px;margin-bottom:24px">
       <div style="font-size:32px;margin-bottom:12px">📧</div>
       <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:#fff;margin-bottom:8px">VOTRE BILLET PAR EMAIL</h3>
       <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.7">
-        Un email de confirmation avec votre billet PDF et QR code a été envoyé.<br>
+        Votre billet PDF sera envoyé par email sous peu.<br>
         <strong style="color:var(--orange-light)">Pensez à vérifier vos spams.</strong>
       </p>
     </div>
+    <?php endif; ?>
 
     <div style="background:#FFF9F0;border:2px solid rgba(244,124,32,0.2);border-radius:16px;padding:20px;margin-bottom:32px">
       <div style="font-size:24px;margin-bottom:8px">📍</div>

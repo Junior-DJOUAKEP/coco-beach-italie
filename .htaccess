@@ -1,6 +1,12 @@
 Options -Indexes
 RewriteEngine On
 
+# Sécurité : bloquer les fichiers sensibles (.env, composer, Markdown)
+<FilesMatch "^(\.env.*|composer\.(json|lock)|.*\.md)$">
+    Require all denied
+</FilesMatch>
+
+
 # Sécurité : bloquer accès aux dossiers sensibles
 RewriteRule ^logs/ - [F,L]
 RewriteRule ^vendor/ - [F,L]

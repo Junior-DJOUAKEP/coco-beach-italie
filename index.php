@@ -30,14 +30,21 @@ include 'includes/header.php';
         <a href="<?= $R ?>pages/apropos.php" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4)">En savoir plus</a>
       </div>
     </div>
-    <div class="hero-right">
+    <!-- <div class="hero-right">
       <div class="hero-logo-big">
         <span class="hlb-coco">Coco</span>
         <span class="hlb-italia">ITALIA</span>
         <span class="hlb-beach">BEACH</span>
         <span class="hlb-parma">PARMA</span>
         <div class="hlb-tags">MUSIC · KARAOKÉ · BRAISES · CHICHA</div>
-      </div>
+      </div> -->
+      <div class="hero-right">
+  <div class="hero-logo-big">
+    <img src="<?= $R ?>assets/img/beach-logo1.png" 
+         alt="Coco Italia Beach"
+         style="width: 850px; height: auto; object-fit: contain;">
+  </div>
+</div>
     </div>
   </div>
 </section>
@@ -46,9 +53,9 @@ include 'includes/header.php';
   <div class="info-strip-grid">
     <div class="info-card">
       <h3>🎟 Tarifs</h3>
-      <ul><li>Enfant : <strong style="color:var(--orange-light)">Gratuit</strong></li><li>Adulte : <strong>10€</strong></li></ul>
-      <div class="price-big">15€</div>
-      <p style="font-size:11px;color:rgba(255,255,255,0.4)">Entrée toute la journée</p>
+      <ul><li>Enfant : <strong style="color:var(--orange-light)">Gratuit</strong></li><li>Adulte : <strong>10€/15€</strong></li></ul>
+      <div class="price-big">20€</div>
+      <p style="font-size:11px;color:rgba(255,255,255,0.4)">Full Access</p>
     </div>
     <div class="info-card">
       <h3>🎧 DJ Invités</h3>
@@ -73,7 +80,7 @@ include 'includes/header.php';
   </div>
 </section>
 
-<section class="section" style="background:var(--cream)">
+<!-- <section class="section" style="background:var(--cream)">
   <div class="container">
     <div class="section-label">🎟 Réservez votre place</div>
     <h2 class="section-title dark">CHOISISSEZ VOTRE BILLET</h2>
@@ -123,6 +130,171 @@ include 'includes/header.php';
           <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('full',15,'Entrée Toute la Journée')">🎟 Acheter — 15€</button>
         </div>
       </div>
+    </div>
+  </div>
+</section> -->
+<!-- <section class="section" style="background:var(--cream)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-label">🌴 Choisissez votre formule</div>
+      <h2 class="section-title dark">CHOISISSEZ VOTRE BILLET</h2>
+      <p class="section-subtitle" style="margin:0 auto">Paiement 100% sécurisé. Billet numérique reçu par email.</p>
+    </div>
+    <div class="tickets-grid">
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <div class="ticket-icon">☀️</div>
+          <div class="ticket-type">Entrée Journée</div>
+          <div class="ticket-tagline">Accès de 10H00 à 20H00</div>
+          <div class="ticket-price-block">
+            <div class="ticket-price"><sup>€</sup>10</div>
+            <div class="ticket-price-note">par adulte · Enfant gratuit</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-perks">
+            <div class="ticket-perk"><span class="check">✓</span> Accès à l'événement</div>
+            <div class="ticket-perk"><span class="check">✓</span> Musique &amp; DJ sets live</div>
+            <div class="ticket-perk"><span class="check">✓</span> Espace jeux (cartes, Ludo…)</div>
+            <div class="ticket-perk"><span class="check">✓</span> PlayStation disponible</div>
+          </div>
+          <hr class="ticket-divider">
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('journee',10,'Entrée Journée')">🎟 Sélectionner — 10€</button>
+        </div>
+      </div>
+      <div class="ticket-card featured">
+        <div class="ticket-featured-badge">⭐ Meilleure offre</div>
+        <div class="ticket-top">
+          <div class="ticket-icon">🌴</div>
+          <div class="ticket-type">Toute la Journée</div>
+          <div class="ticket-tagline">Accès complet de 10h00 jusqu'a l'aube</div>
+          <div class="ticket-price-block">
+            <div class="ticket-price"><sup>€</sup>20</div>
+            <div class="ticket-price-note">par adulte · Enfant gratuit</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-perks">
+            <div class="ticket-perk"><span class="check">✓</span> Accès journée complète 10h jusqu'au matin</div>
+            <div class="ticket-perk"><span class="check">✓</span> Musique &amp; DJ sets live</div>
+            <div class="ticket-perk"><span class="check">✓</span> Espace jeux &amp; loisirs</div>
+            <div class="ticket-perk"><span class="check">✓</span> Karaoké &amp; concours</div>
+            <div class="ticket-perk"><span class="check">✓</span> Participation aux lots</div>
+          </div>
+          <hr class="ticket-divider">
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('full',20,'Entrée Toute la Journée')">🎟 Sélectionner — 20€</button>
+        </div>
+      </div>
+      <div class="ticket-card">
+  <div class="ticket-top">
+    <div class="ticket-icon">🍹</div>
+    <div class="ticket-type">Accès Soirée</div>
+    <div class="ticket-tagline">De 22h00 jusqu'a l'aube </div>
+    <div class="ticket-price-block">
+      <div class="ticket-price"><sup>€</sup>15</div>
+      <div class="ticket-price-note">par adulte · Enfant gratuit</div>
+    </div>
+  </div>
+  <div class="ticket-body">
+    <div class="ticket-perks">
+      <div class="ticket-perk"><span class="check">✓</span> Accès soirée uniquement 22h jusqu'au matin</div>
+      <div class="ticket-perk"><span class="check">✓</span> Cocktail offert</div>
+      <div class="ticket-perk"><span class="check">✓</span> Cadeau souvenir</div>
+    </div>
+    <hr class="ticket-divider">
+    <button class="btn btn-primary" style="width:100%; justify-content:center"
+            onclick="openPaymentModal('vip',15,'Accès soirée')">
+      🎟 Sélectionner — 15€
+    </button>
+   </div>
+  </div>
+
+    </div>
+  </div>
+</section> -->
+<section class="section" style="background:var(--cream)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-label">🌴 Choisissez votre formule</div>
+      <h2 class="section-title dark">CHOISISSEZ VOTRE BILLET</h2>
+      <p class="section-subtitle" style="margin:0 auto">Paiement 100% sécurisé. Billet numérique reçu par email.</p>
+    </div>
+    <div class="tickets-grid">
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <div class="ticket-icon">☀️</div>
+          <div class="ticket-type">Entrée Journée</div>
+          <div class="ticket-tagline">Accès de 10H00 à 20H00</div>
+          <div class="ticket-price-block">
+            <div class="ticket-price"><sup>€</sup>10</div>
+            <div class="ticket-price-note">par adulte · Enfant gratuit</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-perks">
+            <div class="ticket-perk"><span class="check">✓</span> Accès à l'événement</div>
+            <div class="ticket-perk"><span class="check">✓</span> Musique &amp; DJ sets live</div>
+            <div class="ticket-perk"><span class="check">✓</span> Espace jeux (cartes, Ludo…)</div>
+            <div class="ticket-perk"><span class="check">✓</span> Piscine</div>
+            <div class="ticket-perk"><span class="check">✓</span> Braise</div>
+          </div>
+          <hr class="ticket-divider">
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('journee',10,'Entrée Journée')">🎟 Sélectionner — 10€</button>
+        </div>
+      </div>
+      <div class="ticket-card featured">
+        <div class="ticket-featured-badge">⭐ Meilleure offre</div>
+        <div class="ticket-top">
+          <div class="ticket-icon">🌴</div>
+          <div class="ticket-type">Toute la Journée</div>
+          <div class="ticket-tagline">Accès complet de 10h00 jusqu'a l'aube</div>
+          <div class="ticket-price-block">
+            <div class="ticket-price"><sup>€</sup>20</div>
+            <div class="ticket-price-note">par adulte · Enfant gratuit</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div class="ticket-perks">
+            <div class="ticket-perk"><span class="check">✓</span> Accès journée complète 10h jusqu'au matin</div>
+            <div class="ticket-perk"><span class="check">✓</span> Musique &amp; DJ sets live</div>
+            <div class="ticket-perk"><span class="check">✓</span> Espace jeux &amp; loisirs (cartes, Ludo…)</div>
+            <div class="ticket-perk"><span class="check">✓</span> Karaoké &amp; concours</div>
+            <div class="ticket-perk"><span class="check">✓</span> Piscine</div>
+            <div class="ticket-perk"><span class="check">✓</span> Braise</div>
+            <div class="ticket-perk"><span class="check">✓</span> Cocktail</div>
+            <div class="ticket-perk"><span class="check">✓</span> Chicha</div>
+            <div class="ticket-perk"><span class="check">✓</span> Participation aux lots</div>
+          </div>
+          <hr class="ticket-divider">
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('full',20,'Entrée Toute la Journée')">🎟 Sélectionner — 20€</button>
+        </div>
+      </div>
+      <div class="ticket-card">
+  <div class="ticket-top">
+    <div class="ticket-icon">🍹</div>
+    <div class="ticket-type">Accès Soirée</div>
+    <div class="ticket-tagline">De 22h00 jusqu'a l'aube </div>
+    <div class="ticket-price-block">
+      <div class="ticket-price"><sup>€</sup>15</div>
+      <div class="ticket-price-note">par adulte · Enfant gratuit</div>
+    </div>
+  </div>
+  <div class="ticket-body">
+    <div class="ticket-perks">
+      <div class="ticket-perk"><span class="check">✓</span> Accès soirée uniquement 22h jusqu'au matin</div>
+      <div class="ticket-perk"><span class="check">✓</span> Cocktail</div>
+      <div class="ticket-perk"><span class="check">✓</span> Musique &amp; DJ sets live</div>
+      <div class="ticket-perk"><span class="check">✓</span> Piscine</div>
+      <div class="ticket-perk"><span class="check">✓</span> Chicha</div>
+    </div>
+    <hr class="ticket-divider">
+    <button class="btn btn-primary" style="width:100%; justify-content:center"
+            onclick="openPaymentModal('vip',15,'Accès soirée')">
+      🎟 Sélectionner — 15€
+    </button>
+   </div>
+  </div>
+
     </div>
   </div>
 </section>

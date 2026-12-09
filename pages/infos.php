@@ -19,9 +19,9 @@ include '../includes/header.php';
       $infos = [
         ['📅','Date','25 juillet 2026','Samedi — toute la journée'],
         ['📍','Lieu','Strada Traversetolo 349A','Parma, Italie'],
-        ['🕐','Horaires','10h00 – 23h00','Ouverture des portes à 10h00'],
-        ['🎟','Tarifs','10€ / 15€ · Enfant gratuit','Journée ou accès complet'],
-        ['🚗','Accès','Service de passaggio disponible','Parking gratuit sur place'],
+        ['🕐','Horaires','10h00','Ouverture des portes à 10h00'],
+        ['🎟','Tarifs','10€ / 15€ / 20€ · Enfant gratuit','Journée ou accès complet'],
+        ['🚗','Accès','Service de passagge disponible','Parking disponible sur place'],
         ['🏨','Hébergement','B&B sur réservation','Plus d\'infos sur demande'],
       ];
       foreach($infos as $i): ?>

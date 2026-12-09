@@ -26,6 +26,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 $prices = [
     'journee' => ['amount' => PRICE_JOURNEE, 'label' => 'Entrée Journée — Coco Italia Beach'],
     'full'    => ['amount' => PRICE_FULL_DAY, 'label' => 'Entrée Toute la Journée — Coco Italia Beach'],
+    'vip'     => ['amount' => PRICE_SOIREE, 'label' => 'Accès Soirée — Coco Italia Beach'],
 ];
 if (!isset($prices[$ticket_type])) {
     echo json_encode(['error' => 'Type de billet invalide.']); exit;
@@ -65,7 +66,7 @@ try {
                 'product_data' => [
                     'name'        => $price_data['label'],
                     'description' => 'Événement du 25 juillet 2026 — Strada Traversetolo 349A, Parma',
-                    'images'      => [],
+                    'images'      => [SITE_URL . '/assets/img/beach-logo.jpeg'],
                 ],
             ],
             'quantity' => $quantity,
@@ -82,7 +83,8 @@ try {
         ],
         'locale' => 'fr',
         'payment_intent_data' => [
-            'description' => "Coco Italia Beach — $prenom $nom — $ticket_type x$quantity",
+            'description'   => "Coco Italia Beach — $prenom $nom — $ticket_type x$quantity",
+            'receipt_email' => $email,
         ],
     ]);
 

@@ -1,42 +1,60 @@
 // =============================================
-// COCO ITALIA BEACH — Main JS
+// COCO ITALIA BEACH — Main JS (corrigé)
 // =============================================
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  // ---- NAVBAR scroll effect ----
+  // ---- NAVBAR SCROLL ----
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-  });
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  }
 
-  // ---- HAMBURGER MENU ----
+  // ---- HAMBURGER MENU (une seule instance) ----
   const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('nav-links');
-  const overlay = document.getElementById('nav-overlay');
+  const navLinks  = document.getElementById('nav-links');
+  const overlay   = document.getElementById('nav-overlay');
 
-  function toggleMenu(open) {
-    hamburger.classList.toggle('open', open);
-    navLinks.classList.toggle('open', open);
-    overlay.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+  function openMenu()  {
+    hamburger.classList.add('open');
+    navLinks.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    hamburger.setAttribute('aria-expanded', 'true');
+  }
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    navLinks.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+  function toggleMenu() {
+    navLinks.classList.contains('open') ? closeMenu() : openMenu();
   }
 
-  if (hamburger) {
-    hamburger.addEventListener('click', () => toggleMenu(!navLinks.classList.contains('open')));
-  }
-  if (overlay) {
-    overlay.addEventListener('click', () => toggleMenu(false));
+  if (hamburger) hamburger.addEventListener('click', toggleMenu);
+  if (overlay)   overlay.addEventListener('click', closeMenu);
+
+  // Fermer sur clic d'un lien
+  if (navLinks) {
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
   }
 
-  // Close menu on nav link click
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => toggleMenu(false));
+  // Fermer avec Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
   });
 
-  // ---- SCROLL ANIMATIONS ----
-  const animEls = document.querySelectorAll('.info-card, .ticket-card, .dj-card, .lot-card, .concept-card, .info-box, .contact-info-item');
-  if ('IntersectionObserver' in window) {
+  // ---- ANIMATIONS SCROLL ----
+  const animEls = document.querySelectorAll(
+    '.info-card,.ticket-card,.dj-card,.lot-card,.concept-card,.info-box,.contact-info-item'
+  );
+  if ('IntersectionObserver' in window && animEls.length) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
@@ -46,117 +64,115 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
     }, { threshold: 0.1 });
-
     animEls.forEach((el, i) => {
       el.style.opacity = '0';
       el.style.transform = 'translateY(24px)';
-      el.style.transition = `opacity 0.5s ease ${i * 0.07}s, transform 0.5s ease ${i * 0.07}s`;
+      el.style.transition = `opacity 0.5s ease ${i*0.07}s, transform 0.5s ease ${i*0.07}s`;
       io.observe(el);
     });
   }
 
-  // ---- MODAL PAYMENT ----
-  window.openPaymentModal = function (type, price, label) {
+  // ---- MODAL PAIEMENT ----
+  window.openPaymentModal = function(type, price, label) {
     const modal = document.getElementById('payment-modal');
     if (!modal) return;
-    document.getElementById('modal-ticket-type').textContent = label;
+    document.getElementById('modal-ticket-type').textContent  = label;
     document.getElementById('modal-ticket-price').textContent = price + '€';
-    document.getElementById('hidden-ticket-type').value = type;
-    document.getElementById('hidden-ticket-price').value = price;
-    document.getElementById('qty-value').textContent = '1';
-    updateTotal(price, 1);
+    document.getElementById('hidden-ticket-type').value       = type;
+    document.getElementById('hidden-ticket-price').value      = price;
+    document.getElementById('hidden-ticket-price-unit').value = price;
+    document.getElementById('qty-value').textContent          = '1';
+    document.getElementById('qty-hidden').value               = '1';
+    document.getElementById('qty-total').textContent          = 'Total : ' + price + '€';
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
 
-  window.closePaymentModal = function () {
+  window.closePaymentModal = function() {
     const modal = document.getElementById('payment-modal');
     if (modal) modal.classList.remove('open');
     document.body.style.overflow = '';
   };
 
-  // Close modal on overlay click
-  const modal = document.getElementById('payment-modal');
-  if (modal) {
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closePaymentModal();
-    });
+  const payModal = document.getElementById('payment-modal');
+  if (payModal) {
+    payModal.addEventListener('click', e => { if (e.target === payModal) closePaymentModal(); });
   }
 
-  // ESC key closes modal
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closePaymentModal();
-  });
-
-  // ---- QUANTITY SELECTOR ----
-  function updateTotal(price, qty) {
-    const total = price * qty;
-    const totalEl = document.getElementById('qty-total');
-    if (totalEl) totalEl.textContent = 'Total : ' + total + '€';
-    const priceInput = document.getElementById('hidden-ticket-price');
-    if (priceInput) priceInput.value = total;
-  }
-
-  window.changeQty = function (delta) {
+  // ---- QUANTITÉ ----
+  window.changeQty = function(delta) {
     const display = document.getElementById('qty-value');
+    const hidden  = document.getElementById('qty-hidden');
+    const unit    = parseInt(document.getElementById('hidden-ticket-price-unit')?.value || 10);
     if (!display) return;
-    let qty = parseInt(display.textContent) + delta;
-    if (qty < 1) qty = 1;
-    if (qty > 10) qty = 10;
+    let qty = Math.min(10, Math.max(1, parseInt(display.textContent) + delta));
     display.textContent = qty;
-    const price = parseInt(document.getElementById('hidden-ticket-price-unit')?.value || 10);
-    updateTotal(price, qty);
+    if (hidden) hidden.value = qty;
+    document.getElementById('hidden-ticket-price').value = unit * qty;
+    document.getElementById('qty-total').textContent = 'Total : ' + (unit * qty) + '€';
   };
 
-  // ---- CONTACT FORM AJAX ----
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
+  // ---- FORMULAIRE PAIEMENT ----
+  const payForm = document.getElementById('payment-form');
+  if (payForm) {
+    payForm.addEventListener('submit', function(e) {
       e.preventDefault();
-      const btn = contactForm.querySelector('.btn-submit');
-      const alertSuccess = document.getElementById('contact-success');
-      const alertError = document.getElementById('contact-error');
-
+      const btn = document.getElementById('pay-btn');
+      const err = document.getElementById('payment-errors');
+      if (err) err.style.display = 'none';
       btn.disabled = true;
-      btn.innerHTML = '<div class="spinner"></div> Envoi en cours...';
+      btn.innerHTML = '<div class="spinner"></div>&nbsp;Redirection vers Stripe...';
 
-      const data = new FormData(contactForm);
+      const data = new FormData(payForm);
+      data.set('quantity', document.getElementById('qty-value').textContent);
 
-      fetch('/pages/contact_send.php', {
-        method: 'POST',
-        body: data
-      })
+      // Chemin relatif dynamique
+      const base = document.querySelector('meta[name="base-url"]')?.content || '';
+      fetch(base + 'payment/create_checkout.php', { method: 'POST', body: data })
         .then(r => r.json())
         .then(res => {
-          if (res.success) {
-            alertSuccess.classList.add('show');
-            alertError.classList.remove('show');
-            contactForm.reset();
-          } else {
-            alertError.textContent = res.message || 'Une erreur est survenue.';
-            alertError.classList.add('show');
-            alertSuccess.classList.remove('show');
+          if (res.url) { window.location.href = res.url; }
+          else {
+            if (err) { err.textContent = res.error || 'Erreur paiement.'; err.style.display = 'block'; }
+            btn.disabled = false;
+            btn.innerHTML = '🔒 Payer en toute sécurité';
           }
         })
         .catch(() => {
-          alertError.textContent = 'Erreur réseau. Veuillez réessayer.';
-          alertError.classList.add('show');
-        })
-        .finally(() => {
+          if (err) { err.textContent = 'Erreur réseau. Réessayez.'; err.style.display = 'block'; }
           btn.disabled = false;
-          btn.innerHTML = '✉️ Envoyer le message';
+          btn.innerHTML = '🔒 Payer en toute sécurité';
         });
     });
   }
 
-  // ---- SMOOTH SCROLL for anchor links ----
+  // ---- FORMULAIRE CONTACT ----
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn  = contactForm.querySelector('.btn-submit');
+      const ok   = document.getElementById('contact-success');
+      const err  = document.getElementById('contact-error');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="spinner"></div>&nbsp;Envoi en cours...';
+
+      fetch('contact_send.php', { method: 'POST', body: new FormData(contactForm) })
+        .then(r => r.json())
+        .then(res => {
+          if (res.success) { ok.classList.add('show'); err.classList.remove('show'); contactForm.reset(); }
+          else { err.textContent = res.message||'Erreur.'; err.classList.add('show'); ok.classList.remove('show'); }
+        })
+        .catch(() => { err.textContent='Erreur réseau.'; err.classList.add('show'); })
+        .finally(() => { btn.disabled=false; btn.innerHTML='✉️ Envoyer le message'; });
+    });
+  }
+
+  // ---- SMOOTH SCROLL ----
   document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    a.addEventListener('click', function(e) {
+      const t = document.querySelector(this.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
     });
   });
 

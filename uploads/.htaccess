@@ -1,0 +1,5 @@
+# Allow image access but prevent PHP execution
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

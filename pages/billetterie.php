@@ -22,7 +22,7 @@ include '../includes/header.php';
         <div class="ticket-top">
           <div class="ticket-icon">☀️</div>
           <div class="ticket-type">Entrée Journée</div>
-          <div class="ticket-tagline">Profitez de la journée</div>
+          <div class="ticket-tagline">Accès de 10H00 à 20H00</div>
           <div class="ticket-price-block">
             <div class="ticket-price"><sup>€</sup>10</div>
             <div class="ticket-price-note">par adulte · Enfant gratuit</div>
@@ -33,8 +33,8 @@ include '../includes/header.php';
             <div class="ticket-perk"><span class="check">✓</span> Accès à l'événement</div>
             <div class="ticket-perk"><span class="check">✓</span> Musique &amp; DJ sets live</div>
             <div class="ticket-perk"><span class="check">✓</span> Espace jeux (cartes, Ludo…)</div>
-            <div class="ticket-perk"><span class="check">✓</span> PlayStation disponible</div>
-            <div class="ticket-perk"><span class="check">✓</span> Billet numérique PDF + QR code</div>
+            <div class="ticket-perk"><span class="check">✓</span> Piscine</div>
+            <div class="ticket-perk"><span class="check">✓</span> Braise</div>
           </div>
           <hr class="ticket-divider">
           <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('journee',10,'Entrée Journée')">🎟 Sélectionner — 10€</button>
@@ -45,25 +45,54 @@ include '../includes/header.php';
         <div class="ticket-top">
           <div class="ticket-icon">🌴</div>
           <div class="ticket-type">Toute la Journée</div>
-          <div class="ticket-tagline">Accès complet 10h00 – 23h00</div>
+          <div class="ticket-tagline">Accès complet de 10h00 jusqu'a l'aube</div>
           <div class="ticket-price-block">
-            <div class="ticket-price"><sup>€</sup>15</div>
+            <div class="ticket-price"><sup>€</sup>20</div>
             <div class="ticket-price-note">par adulte · Enfant gratuit</div>
           </div>
         </div>
         <div class="ticket-body">
           <div class="ticket-perks">
-            <div class="ticket-perk"><span class="check">✓</span> Accès journée complète 10h–23h</div>
+            <div class="ticket-perk"><span class="check">✓</span> Accès journée complète 10h jusqu'au matin</div>
             <div class="ticket-perk"><span class="check">✓</span> Musique &amp; DJ sets live</div>
-            <div class="ticket-perk"><span class="check">✓</span> Espace jeux &amp; loisirs</div>
+            <div class="ticket-perk"><span class="check">✓</span> Espace jeux &amp; loisirs (cartes, Ludo…)</div>
             <div class="ticket-perk"><span class="check">✓</span> Karaoké &amp; concours</div>
+            <div class="ticket-perk"><span class="check">✓</span> Piscine</div>
+            <div class="ticket-perk"><span class="check">✓</span> Braise</div>
+            <div class="ticket-perk"><span class="check">✓</span> Cocktail</div>
+            <div class="ticket-perk"><span class="check">✓</span> Chicha</div>
             <div class="ticket-perk"><span class="check">✓</span> Participation aux lots</div>
-            <div class="ticket-perk"><span class="check">✓</span> Billet numérique PDF + QR code</div>
           </div>
           <hr class="ticket-divider">
-          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('full',15,'Entrée Toute la Journée')">🎟 Sélectionner — 15€</button>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('full',20,'Entrée Toute la Journée')">🎟 Sélectionner — 20€</button>
         </div>
       </div>
+      <div class="ticket-card">
+  <div class="ticket-top">
+    <div class="ticket-icon">🍹</div>
+    <div class="ticket-type">Accès Soirée</div>
+    <div class="ticket-tagline">De 22h00 jusqu'a l'aube </div>
+    <div class="ticket-price-block">
+      <div class="ticket-price"><sup>€</sup>15</div>
+      <div class="ticket-price-note">par adulte · Enfant gratuit</div>
+    </div>
+  </div>
+  <div class="ticket-body">
+    <div class="ticket-perks">
+      <div class="ticket-perk"><span class="check">✓</span> Accès soirée uniquement 22h jusqu'au matin</div>
+      <div class="ticket-perk"><span class="check">✓</span> Cocktail</div>
+      <div class="ticket-perk"><span class="check">✓</span> Musique &amp; DJ sets live</div>
+      <div class="ticket-perk"><span class="check">✓</span> Piscine</div>
+      <div class="ticket-perk"><span class="check">✓</span> Chicha</div>
+    </div>
+    <hr class="ticket-divider">
+    <button class="btn btn-primary" style="width:100%; justify-content:center"
+            onclick="openPaymentModal('vip',15,'Accès soirée')">
+      🎟 Sélectionner — 15€
+    </button>
+   </div>
+  </div>
+
     </div>
   </div>
 </section>
@@ -79,8 +108,8 @@ include '../includes/header.php';
       $steps = [
         ['1','🎫','Choisissez votre billet','Journée ou toute la journée'],
         ['2','💳','Payez en ligne','100% sécurisé via Stripe'],
-        ['3','📧','Recevez votre billet','PDF + QR code par email'],
-        ['4','📱','Présentez le QR code','Scan à l\'entrée — c\'est tout !'],
+        ['3','📧','Recevez votre billet','PDF + code par email'],
+        ['4','📱','Présentez le code recu','Scan à l\'entrée — c\'est tout !'],
       ];
       foreach($steps as $s): ?>
       <div style="text-align:center">
@@ -105,8 +134,8 @@ include '../includes/header.php';
       $garanties = [
         ['🔒','Paiement Sécurisé','100% sécurisé par carte bancaire via Stripe'],
         ['📧','Billet Numérique','PDF avec QR code envoyé instantanément par email'],
-        ['⚡','Accès Rapide','Scannez votre QR code à l\'entrée'],
-        ['🔄','Remboursement','Possible jusqu\'à 30 jours avant l\'événement'],
+        ['⚡','Accès Rapide','Scannez votre code à l\'entrée'],
+        ['🔄','Remboursement','Possible en cas d\'annulation'],
       ];
       foreach($garanties as $g): ?>
       <div style="text-align:center;padding:28px 20px;background:var(--cream);border-radius:20px">
@@ -122,7 +151,7 @@ include '../includes/header.php';
 <div class="cta-banner">
   <h2>On vous attend nombreux !</h2>
   <p>🌴 25 Juillet 2026 · Strada Traversetolo 349A, Parma 🌴</p>
-  <button onclick="openPaymentModal('full',15,'Entrée Toute la Journée')" class="btn btn-white">🎟 Acheter mon billet maintenant</button>
+  <button onclick="document.querySelector('.tickets-grid').scrollIntoView({behavior:'smooth'})" class="btn btn-white">🎟 Acheter mon billet maintenant</button>
 </div>
 
 <?php include '../includes/payment_modal.php'; ?>

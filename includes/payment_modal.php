@@ -45,7 +45,7 @@
         <div class="form-group">
           <label class="form-label">Email *</label>
           <input type="email" class="form-input" name="email" placeholder="votre@email.com" required>
-          <small style="color:var(--text-gray);font-size:11px;margin-top:4px;display:block">Votre billet PDF sera envoyé ici</small>
+          <small style="color:var(--text-gray);font-size:11px;margin-top:4px;display:block">Votre confirmation sera envoyée ici</small>
         </div>
         <div class="form-group">
           <label class="form-label">Téléphone</label>
