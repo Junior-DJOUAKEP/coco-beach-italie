@@ -14,10 +14,11 @@
 | `/admin/login.php` | Se connecter |
 | `/admin/dashboard.php` | Tableau de bord |
 
-**Mot de passe :** à définir dans `.env` (`ADMIN_PASSWORD=...`). Sans mot de passe, l'espace admin reste fermé.
+**Mot de passe par défaut :** `CocoBEACH2026!`
 
 Pour le changer :
 1. Dans `.env` : `ADMIN_PASSWORD=TonNouveauMotDePasse`
+2. Ou directement dans `config.php` : `define('ADMIN_PASSWORD', '...');`
 
 ## Comment l'utiliser (pour le client)
 

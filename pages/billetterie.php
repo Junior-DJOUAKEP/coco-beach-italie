@@ -5,7 +5,7 @@ $page_title   = 'Billetterie';
 include '../includes/header.php';
 ?>
 <section class="page-hero">
-  <div class="page-hero-label">🎟 Réservations</div>
+  <div class="page-hero-label"><i class=ico-ticket></i> Réservations</div>
   <h1>BILLETTERIE</h1>
   <p>Réservez votre place pour la plus grande beach party de l'été !</p>
 </section>
@@ -13,14 +13,14 @@ include '../includes/header.php';
 <section class="section" style="background:var(--cream)">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px">
-      <div class="section-label">🌴 Choisissez votre formule</div>
+      <div class="section-label"><i class=ico-beach></i> Choisissez votre formule</div>
       <h2 class="section-title dark">CHOISISSEZ VOTRE BILLET</h2>
       <p class="section-subtitle" style="margin:0 auto">Paiement 100% sécurisé. Billet numérique reçu par email.</p>
     </div>
     <div class="tickets-grid">
       <div class="ticket-card">
         <div class="ticket-top">
-          <div class="ticket-icon">☀️</div>
+          <div class="ticket-icon"><i class=ico-sun></i></div>
           <div class="ticket-type">Entrée Journée</div>
           <div class="ticket-tagline">Accès de 10H00 à 20H00</div>
           <div class="ticket-price-block">
@@ -37,13 +37,13 @@ include '../includes/header.php';
             <div class="ticket-perk"><span class="check">✓</span> Braise</div>
           </div>
           <hr class="ticket-divider">
-          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('journee',10,'Entrée Journée')">🎟 Sélectionner — 10€</button>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('journee',10,'Entrée Journée')"><i class=ico-ticket></i> Sélectionner — 10€</button>
         </div>
       </div>
       <div class="ticket-card featured">
-        <div class="ticket-featured-badge">⭐ Meilleure offre</div>
+        <div class="ticket-featured-badge"><i class=ico-star></i> Meilleure offre</div>
         <div class="ticket-top">
-          <div class="ticket-icon">🌴</div>
+          <div class="ticket-icon"><i class=ico-beach></i></div>
           <div class="ticket-type">Toute la Journée</div>
           <div class="ticket-tagline">Accès complet de 10h00 jusqu'a l'aube</div>
           <div class="ticket-price-block">
@@ -64,12 +64,12 @@ include '../includes/header.php';
             <div class="ticket-perk"><span class="check">✓</span> Participation aux lots</div>
           </div>
           <hr class="ticket-divider">
-          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('full',20,'Entrée Toute la Journée')">🎟 Sélectionner — 20€</button>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openPaymentModal('full',20,'Entrée Toute la Journée')"><i class=ico-ticket></i> Sélectionner — 20€</button>
         </div>
       </div>
       <div class="ticket-card">
   <div class="ticket-top">
-    <div class="ticket-icon">🍹</div>
+    <div class="ticket-icon"><i class=ico-cocktail></i></div>
     <div class="ticket-type">Accès Soirée</div>
     <div class="ticket-tagline">De 22h00 jusqu'a l'aube </div>
     <div class="ticket-price-block">
@@ -88,7 +88,7 @@ include '../includes/header.php';
     <hr class="ticket-divider">
     <button class="btn btn-primary" style="width:100%; justify-content:center"
             onclick="openPaymentModal('vip',15,'Accès soirée')">
-      🎟 Sélectionner — 15€
+      <i class=ico-ticket></i> Sélectionner — 15€
     </button>
    </div>
   </div>
@@ -100,16 +100,16 @@ include '../includes/header.php';
 <section class="section section-dark">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px">
-      <div class="section-label" style="color:var(--orange-light)">📋 Simple &amp; rapide</div>
+      <div class="section-label" style="color:var(--orange-light)"><i class=ico-clipboard></i> Simple &amp; rapide</div>
       <h2 class="section-title light">COMMENT ÇA MARCHE ?</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px">
       <?php
       $steps = [
-        ['1','🎫','Choisissez votre billet','Journée ou toute la journée'],
-        ['2','💳','Payez en ligne','100% sécurisé via Stripe'],
-        ['3','📧','Recevez votre billet','PDF + code par email'],
-        ['4','📱','Présentez le code recu','Scan à l\'entrée — c\'est tout !'],
+        ['1','<i class=ico-ticket></i>','Choisissez votre billet','Journée ou toute la journée'],
+        ['2','<i class=ico-card></i>','Payez en ligne','100% sécurisé via Stripe'],
+        ['3','<i class=ico-envelope></i>','Recevez votre billet','PDF + code par email'],
+        ['4','<i class=ico-mobile></i>','Présentez le code recu','Scan à l\'entrée — c\'est tout !'],
       ];
       foreach($steps as $s): ?>
       <div style="text-align:center">
@@ -126,16 +126,16 @@ include '../includes/header.php';
 <section class="section" style="background:#fff">
   <div class="container">
     <div style="text-align:center;margin-bottom:40px">
-      <div class="section-label">🛡️ Nos garanties</div>
+      <div class="section-label"><i class=ico-shield></i> Nos garanties</div>
       <h2 class="section-title dark">ACHAT SÉCURISÉ</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px">
       <?php
       $garanties = [
-        ['🔒','Paiement Sécurisé','100% sécurisé par carte bancaire via Stripe'],
-        ['📧','Billet Numérique','PDF avec QR code envoyé instantanément par email'],
-        ['⚡','Accès Rapide','Scannez votre code à l\'entrée'],
-        ['🔄','Remboursement','Possible en cas d\'annulation'],
+        ['<i class=ico-lock></i>','Paiement Sécurisé','100% sécurisé par carte bancaire via Stripe'],
+        ['<i class=ico-envelope></i>','Billet Numérique','PDF avec QR code envoyé instantanément par email'],
+        ['<i class=ico-bolt></i>','Accès Rapide','Scannez votre code à l\'entrée'],
+        ['<i class=ico-rotate></i>','Remboursement','Possible en cas d\'annulation'],
       ];
       foreach($garanties as $g): ?>
       <div style="text-align:center;padding:28px 20px;background:var(--cream);border-radius:20px">
@@ -150,8 +150,8 @@ include '../includes/header.php';
 
 <div class="cta-banner">
   <h2>On vous attend nombreux !</h2>
-  <p>🌴 25 Juillet 2026 · Strada Traversetolo 349A, Parma 🌴</p>
-  <button onclick="document.querySelector('.tickets-grid').scrollIntoView({behavior:'smooth'})" class="btn btn-white">🎟 Acheter mon billet maintenant</button>
+  <p><i class=ico-beach></i> 25 Juillet 2026 · Strada Traversetolo 349A, Parma <i class=ico-beach></i></p>
+  <button onclick="document.querySelector('.tickets-grid').scrollIntoView({behavior:'smooth'})" class="btn btn-white"><i class=ico-ticket></i> Acheter mon billet maintenant</button>
 </div>
 
 <?php include '../includes/payment_modal.php'; ?>

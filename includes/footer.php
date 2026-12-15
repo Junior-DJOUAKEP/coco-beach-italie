@@ -35,35 +35,46 @@ if (!isset($R)) {
         <li><a href="<?= $R ?>pages/billetterie.php">Billetterie</a></li>
         <li><a href="<?= $R ?>pages/infos.php">Infos Pratiques</a></li>
         <li><a href="<?= $R ?>pages/contact.php">Contact</a></li>
+        <li><a href="<?= $R ?>pages/galerie.php">Galerie</a></li>
+        <li><a href="<?= $R ?>pages/catalogue.php">Catalogue</a></li>
       </ul>
     </div>
     <div class="footer-links">
       <h4>Infos Pratiques</h4>
       <ul>
-        <li>📅 25 juillet 2026</li>
-        <li>📍 Strada Traversetolo 349A</li>
-        <li>🕐 A partir de 10H00</li>
-        <li>🎟 Adulte : 10€ / 15€ / 20€</li>
-        <li>👶 Enfant : Gratuit</li>
+        <li><i class=ico-calendar></i> 25 juillet 2026</li>
+        <li><i class=ico-location></i> Strada Traversetolo 349A</li>
+        <li><i class=ico-clock></i> A partir de 10H00</li>
+        <li><i class=ico-ticket></i> Adulte : 10€ / 15€ / 20€</li>
+        <li><i class=ico-child></i> Enfant : Gratuit</li>
       </ul>
     </div>
     <div class="footer-links">
       <h4>Contact</h4>
       <ul>
-        <li>✉️ serviceclientcocoitaliabeach@yahoo.com</li>
-        <li>📞 +393479710169</li>
-        <li>📞 +393914559834</li>
-        <li>📞 +393518448592</li>
+        <li><i class=ico-envelope></i> serviceclientcocoitaliabeach@yahoo.com</li>
+        <li><i class=ico-phone></i> +393479710169</li>
+        <li><i class=ico-phone></i> +393914559834</li>
+        <li><i class=ico-phone></i> +393518448592</li>
 
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
     <p>© 2026 Coco Italia Beach · Parma · Tous droits réservés</p>
-    <p>Paiement sécurisé par <strong>Stripe</strong> 🔒</p>
+    <p>Paiement sécurisé par <strong>Stripe</strong> <i class=ico-lock></i></p>
+    <p><a href="<?= $R ?>admin/login.php" style="opacity:.6;font-size:.8rem;">Espace admin</a></p>
+  </div>
+  <div class="footer-credit" style="background:rgba(0,0,0,.25);border-top:1px solid rgba(255,255,255,.12);padding:14px 5%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;text-align:center;font-size:.85rem;color:#ffffff;">
+    <span style="color:#ffffff;">© Développé par <strong style="color:#FFB347;">DJOUAKEP Junior</strong></span>
+    <a href="https://wa.me/237680032438?text=<?= rawurlencode('Bonjour, je vous contacte depuis le site Coco Italia Beach.') ?>" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;font-weight:700;font-size:.78rem;padding:6px 14px;border-radius:50px;text-decoration:none;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>
+      +237 680 032 438
+    </a>
   </div>
 </footer>
 
-<script src="<?= $R ?>assets/js/main.js"></script>
+<script src="<?= $R ?>assets/js/main.js?v=20261215"></script>
 </body>
 </html>

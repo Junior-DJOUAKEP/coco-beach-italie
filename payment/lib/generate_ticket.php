@@ -10,7 +10,6 @@ use Dompdf\Options;
  */
 function generate_short_code(string $session_id): string
 {
-    if (TICKET_SECRET === '') throw new RuntimeException('TICKET_SECRET manquant dans .env');
     $raw = strtoupper(substr(hash_hmac('sha256', $session_id, TICKET_SECRET), 0, 8));
     return substr($raw, 0, 4) . '-' . substr($raw, 4, 4);
 }
@@ -29,8 +28,9 @@ function generate_ticket_pdf(array $data): string
     $session_id  = $data['session_id'];
     $code        = $data['code'] ?? generate_short_code($session_id);
 
-    $label     = $ticket_type === 'full' ? 'Entrée Toute la Journée' : 'Entrée Journée';
-    $prix_unit = $ticket_type === 'full' ? (PRICE_FULL_DAY / 100) : (PRICE_JOURNEE / 100);
+    if ($ticket_type === 'full')      { $label = 'Entrée Toute la Journée'; $prix_unit = PRICE_FULL_DAY / 100; }
+    elseif ($ticket_type === 'vip')   { $label = 'Accès Soirée';            $prix_unit = PRICE_SOIREE / 100; }
+    else                              { $label = 'Entrée Journée';          $prix_unit = PRICE_JOURNEE / 100; }
 
     // Logo en base64
     $logo_path = __DIR__ . '/../../assets/img/beach-logo.jpeg';

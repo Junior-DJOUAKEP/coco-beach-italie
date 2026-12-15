@@ -4,7 +4,7 @@ require_once '../config.php';
 // Appelé en AJAX depuis scan.php → retourner JSON
 if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) || isset($_GET['json'])) {
     header('Content-Type: application/json');
-    if (empty($_SESSION['scan_auth'])) { echo json_encode(['count' => 0]); exit; }
+    if (empty($_SESSION['admin_logged_in'])) { echo json_encode(['count' => 0]); exit; }
     $db_path = __DIR__ . '/../logs/tickets.db';
     if (!file_exists($db_path)) { echo json_encode(['count' => 0]); exit; }
     $db    = new PDO('sqlite:' . $db_path);
@@ -15,8 +15,8 @@ if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) || isset($_GET['json'])) {
 }
 
 // Page HTML
-if (empty($_SESSION['scan_auth'])) {
-    header('Location: scan.php'); exit;
+if (empty($_SESSION['admin_logged_in'])) {
+    header('Location: ../admin/login.php'); exit;
 }
 
 $db_path = __DIR__ . '/../logs/tickets.db';

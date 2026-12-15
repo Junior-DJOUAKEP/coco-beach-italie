@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['status' => 'error', 'message' => 'Méthode invalide']); exit;
 }
 
-if (empty($_SESSION['scan_auth'])) {
+if (empty($_SESSION['admin_logged_in'])) {
     echo json_encode(['status' => 'error', 'message' => 'Non autorisé']); exit;
 }
 

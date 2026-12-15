@@ -135,13 +135,13 @@ document.addEventListener('DOMContentLoaded', function () {
           else {
             if (err) { err.textContent = res.error || 'Erreur paiement.'; err.style.display = 'block'; }
             btn.disabled = false;
-            btn.innerHTML = '🔒 Payer en toute sécurité';
+            btn.innerHTML = '<i class=ico-lock></i> Payer en toute sécurité';
           }
         })
         .catch(() => {
           if (err) { err.textContent = 'Erreur réseau. Réessayez.'; err.style.display = 'block'; }
           btn.disabled = false;
-          btn.innerHTML = '🔒 Payer en toute sécurité';
+          btn.innerHTML = '<i class=ico-lock></i> Payer en toute sécurité';
         });
     });
   }
@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
           else { err.textContent = res.message||'Erreur.'; err.classList.add('show'); ok.classList.remove('show'); }
         })
         .catch(() => { err.textContent='Erreur réseau.'; err.classList.add('show'); })
-        .finally(() => { btn.disabled=false; btn.innerHTML='✉️ Envoyer le message'; });
+        .finally(() => { btn.disabled=false; btn.innerHTML='<i class=ico-envelope></i> Envoyer le message'; });
     });
   }
 

@@ -22,7 +22,8 @@ $R         = str_repeat('../', $_depth);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <meta name="base-url" content="<?= $R ?>">
-    <link rel="stylesheet" href="<?= $R ?>assets/css/main.css?v=2">
+    <link rel="stylesheet" href="<?= $R ?>assets/css/main.css?v=20261215">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
 
@@ -49,15 +50,16 @@ $R         = str_repeat('../', $_depth);
       <li><a href="<?= $R ?>pages/infos.php"       class="<?= ($current_page??'')==='infos'       ?'active':'' ?>">Infos Pratiques</a></li>
       <li><a href="<?= $R ?>pages/contact.php"     class="<?= ($current_page??'')==='contact'     ?'active':'' ?>">Contact</a></li>
       <li><a href="<?= $R ?>pages/galerie.php"     class="<?= ($current_page??'')==='galerie'     ?'active':'' ?>">Galerie</a></li>
+      <li><a href="<?= $R ?>pages/catalogue.php"   class="<?= ($current_page??'')==='catalogue'   ?'active':'' ?>">Catalogue</a></li>
       <!-- Bouton visible UNIQUEMENT dans le menu mobile -->
       <li class="nav-mobile-only">
-        <a href="<?= $R ?>pages/billetterie.php" class="btn-mobile-ticket">🎟 Acheter un billet</a>
+        <a href="<?= $R ?>pages/billetterie.php" class="btn-mobile-ticket"><i class=ico-ticket></i> Acheter un billet</a>
       </li>
     </ul>
 
     <!-- BOUTON desktop — 1 SEUL -->
     <a href="<?= $R ?>pages/billetterie.php" class="btn-nav-ticket">
-      🎟 Acheter un billet
+      <i class=ico-ticket></i> Acheter un billet
     </a>
 
   </div>

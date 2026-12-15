@@ -1,19 +1,13 @@
 <?php
 require_once '../config.php';
 
-// Gestion login/logout
-if (isset($_POST['logout'])) {
-    unset($_SESSION['scan_auth']);
+// Accès réservé à l'admin connecté (même mot de passe que l'espace admin)
+if (empty($_SESSION['admin_logged_in'])) {
+    header('Location: ../admin/login.php');
+    exit;
 }
-if (isset($_POST['password'])) {
-    if (SCAN_PASSWORD !== '' && hash_equals(SCAN_PASSWORD, (string)($_POST['password'] ?? ''))) {
-        $_SESSION['scan_auth'] = true;
-    } else {
-        $login_error = 'Mot de passe incorrect.';
-    }
-}
-
-$authenticated = !empty($_SESSION['scan_auth']);
+$_SESSION['scan_auth'] = true;
+$authenticated = true;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -65,31 +59,13 @@ $authenticated = !empty($_SESSION['scan_auth']);
 </head>
 <body>
 
-<?php if (!$authenticated): ?>
-<div class="login-wrap">
-    <div class="login-box">
-        <div style="font-size:40px;margin-bottom:12px">🎟</div>
-        <h1>Accès Staff</h1>
-        <p>Coco Italia Beach · 25 juillet 2026</p>
-        <?php if (!empty($login_error)): ?>
-            <div class="login-error"><?= htmlspecialchars($login_error) ?></div>
-        <?php endif; ?>
-        <form method="POST">
-            <input type="password" name="password" placeholder="Mot de passe staff" autofocus required>
-            <button type="submit">Accéder</button>
-        </form>
-    </div>
-</div>
-
-<?php else: ?>
+<?php if (true): ?>
 <div class="wrap">
     <div class="header">
         <h1>🎟 Validation billets</h1>
         <div style="display:flex;gap:8px">
             <a href="scan_stats.php" class="top-btn">📊 Stats</a>
-            <form method="POST" style="display:inline">
-                <button name="logout" value="1" class="top-btn">Quitter</button>
-            </form>
+            <a href="../admin/dashboard.php" class="top-btn">← Admin</a>
         </div>
     </div>
 

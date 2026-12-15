@@ -39,7 +39,7 @@ function send_ticket_email(string $email, array $data, string $pdf_content): voi
     $quantity    = $data['quantity'];
     $amount      = $data['amount'];
     $code        = $data['code'] ?? '';
-    $label       = $ticket_type === 'full' ? 'Entrée Toute la Journée' : 'Entrée Journée';
+    $label       = $ticket_type === 'full' ? 'Entrée Toute la Journée' : ($ticket_type === 'vip' ? 'Accès Soirée' : 'Entrée Journée');
 
     $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
     $mail->isSMTP();

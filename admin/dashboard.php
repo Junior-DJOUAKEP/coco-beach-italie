@@ -131,13 +131,7 @@ $nextNumero = cib_next_numero($usedNumeros);
   </style>
 </head>
 <body>
-<nav class="admin-nav">
-  <h1>🌴 Admin – Coco Italia Beach</h1>
-  <div style="display:flex;gap:0.8rem;">
-    <a href="../pages/galerie.php" target="_blank">👁️ Voir galerie</a>
-    <a href="logout.php">🚪 Déconnexion</a>
-  </div>
-</nav>
+<?php $admin_active='galerie'; include __DIR__ . '/_nav.php'; ?>
 
 <div class="admin-body">
 

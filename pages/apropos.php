@@ -5,7 +5,7 @@ $page_title   = 'À Propos';
 include '../includes/header.php';
 ?>
 <section class="page-hero">
-  <div class="page-hero-label">✨ Notre histoire</div>
+  <div class="page-hero-label"><i class=ico-sparkles></i> Notre histoire</div>
   <h1>À PROPOS</h1>
   <p>Plus qu'un événement, une expérience inoubliable !</p>
 </section>
@@ -14,12 +14,12 @@ include '../includes/header.php';
   <div class="container">
     <div class="about-intro">
       <div class="about-text">
-        <div class="section-label">🌴 Coco Italia Beach</div>
+        <div class="section-label"><i class=ico-beach></i> Coco Italia Beach</div>
         <h2 class="section-title dark">QUI SOMMES-NOUS ?</h2>
         <p>C'est la rencontre entre la chaleur de l'été, l'ambiance festive et la convivialité. Une journée exceptionnelle où la musique, les loisirs et la bonne humeur s'unissent pour vous offrir des souvenirs mémorables.</p>
         <p>Né de la passion pour la fête et le partage, <strong>Coco Italia Beach</strong> est bien plus qu'un simple événement. C'est un espace de vie, de rencontre, de culture et de célébration — à Parma, au cœur de l'Italie.</p>
         <p>Pour cette édition, nous vous promettons une journée complète du matin au soir, avec de la musique live, des animations, des concours, de la bonne nourriture et des moments de bonheur à partager avec vos proches.</p>
-        <a href="billetterie.php" class="btn btn-primary" style="margin-top:16px">🎟 Réserver ma place</a>
+        <a href="billetterie.php" class="btn btn-primary" style="margin-top:16px"><i class=ico-ticket></i> Réserver ma place</a>
       </div>
       <div class="about-visual">
         <div class="about-visual-title">Coco</div>
@@ -28,7 +28,7 @@ include '../includes/header.php';
     src="../assets/img/beach-logo.jpeg"
     alt="Coco Italia Beach"
     class="about-logo"> -->
-        <div style="color:rgba(255,255,255,0.5);font-size:13px;margin:8px 0">📅 25 Juillet 2026</div>
+        <div style="color:rgba(255,255,255,0.5);font-size:13px;margin:8px 0"><i class=ico-calendar></i> 25 Juillet 2026</div>
         <div style="background:var(--orange);display:inline-block;padding:4px 20px;border-radius:4px;color:#fff;font-size:12px;font-weight:700;letter-spacing:3px;margin:8px 0">PARMA</div>
         <div class="about-visual-tags">MUSIC · KARAOKÉ · BRAISES · CHICHA</div>
       </div>
@@ -38,19 +38,19 @@ include '../includes/header.php';
 
 <section class="section section-dark">
   <div class="container">
-    <div class="section-label" style="color:var(--orange-light)">🎯 Ce que nous offrons</div>
+    <div class="section-label" style="color:var(--orange-light)"><i class=ico-target></i> Ce que nous offrons</div>
     <h2 class="section-title light">NOTRE CONCEPT</h2>
     <div class="concept-grid">
       <?php
       $concepts = [
-        ['🎵','Musique','Live & DJ sets toute la journée avec des artistes de talent'],
-        ['🎮','Loisirs','Pour petits et grands : jeux, PlayStation, cartes, ludo'],
-        ['❤️','Convivialité','Partage et bonne humeur dans une ambiance chaleureuse'],
-        ['🏖️','Détente','Plage, soleil et fun — l\'été à son meilleur'],
-        ['🍖','Braises','Grillades et saveurs pour régaler vos papilles'],
-        ['💨','Chicha','Espace chicha convivial pour se détendre entre amis'],
-        ['🎤','Karaoké','Montez sur scène et montrez votre talent !'],
-        ['🏆','Concours','Participez et tentez de remporter de beaux lots'],
+        ['<i class=ico-music></i>','Musique','Live & DJ sets toute la journée avec des artistes de talent'],
+        ['<i class=ico-gamepad></i>','Loisirs','Pour petits et grands : jeux, PlayStation, cartes, ludo'],
+        ['<i class=ico-heart></i>','Convivialité','Partage et bonne humeur dans une ambiance chaleureuse'],
+        ['<i class=ico-beach></i>','Détente','Plage, soleil et fun — l\'été à son meilleur'],
+        ['<i class=ico-grill></i>','Braises','Grillades et saveurs pour régaler vos papilles'],
+        ['<i class=ico-wind></i>','Chicha','Espace chicha convivial pour se détendre entre amis'],
+        ['<i class=ico-mic></i>','Karaoké','Montez sur scène et montrez votre talent !'],
+        ['<i class=ico-trophy></i>','Concours','Participez et tentez de remporter de beaux lots'],
       ];
       foreach($concepts as $c): ?>
       <div class="concept-card">
@@ -65,7 +65,7 @@ include '../includes/header.php';
 
 <section class="section" style="background:linear-gradient(135deg,#2D1A00,#4A2800)">
   <div class="container">
-    <div class="section-label" style="color:var(--gold)">🎧 Ils seront là</div>
+    <div class="section-label" style="color:var(--gold)"><i class=ico-headphones></i> Ils seront là</div>
     <h2 class="section-title light">NOS DJ INVITÉS</h2>
     <div class="djs-grid">
       <div class="dj-card">
@@ -92,8 +92,8 @@ include '../includes/header.php';
 
 <div class="cta-banner">
   <h2>Ne manquez pas l'événement de l'été !</h2>
-  <p>🌴 Rejoignez-nous le 25 juillet 2026 à Parma 🌴</p>
-  <a href="billetterie.php" class="btn btn-white">🎟 Acheter mon billet</a>
+  <p><i class=ico-beach></i> Rejoignez-nous le 25 juillet 2026 à Parma <i class=ico-beach></i></p>
+  <a href="billetterie.php" class="btn btn-white"><i class=ico-ticket></i> Acheter mon billet</a>
 </div>
 
 <?php include '../includes/payment_modal.php'; ?>
