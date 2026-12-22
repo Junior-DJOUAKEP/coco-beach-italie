@@ -16,9 +16,9 @@ function cib_finish(bool $ok, string $error, string $acte, string $okMsg): void 
     $back = $_POST['back'] ?? 'upload.php';
     if (!preg_match('/^(upload|manage|dashboard)\.php$/', $back)) $back = 'upload.php';
     if ($back === 'dashboard.php') {
-        $url = 'dashboard.php?msg=' . urlencode($ok ? $okMsg : ('❌ ' . $error));
+        $url = 'dashboard.php?msg=' . urlencode($ok ? $okMsg : ('✕ ' . $error));
     } else {
-        $url = $back . '?acte=' . urlencode($acte) . '&msg=' . urlencode($ok ? $okMsg : ('❌ ' . $error));
+        $url = $back . '?acte=' . urlencode($acte) . '&msg=' . urlencode($ok ? $okMsg : ('✕ ' . $error));
     }
     header('Location: ' . $url);
     exit;
@@ -56,7 +56,7 @@ if ($del_all) {
         echo json_encode(['success' => true, 'deleted' => $deleted]);
         exit;
     }
-    cib_finish(true, '', $acte, '✅ ' . $deleted . ' photo(s) supprimée(s).');
+    cib_finish(true, '', $acte, '✓ ' . $deleted . ' photo(s) supprimée(s).');
 }
 
 if (!$file) {
@@ -74,7 +74,7 @@ if (!is_file($path)) {
 }
 
 if (@unlink($path)) {
-    cib_finish(true, '', $acte, '✅ Photo supprimée.');
+    cib_finish(true, '', $acte, '✓ Photo supprimée.');
 }
 
 cib_finish(false, 'Impossible de supprimer cette photo', $acte, '');

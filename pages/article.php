@@ -38,7 +38,7 @@ include '../includes/header.php';
       <?php if ($p['description']): ?><p style="color:var(--text-gray);line-height:1.7"><?= nl2br(h($p['description'])) ?></p><?php endif; ?>
 
       <?php if ($p['epuise']): ?>
-        <div style="margin-top:20px;background:#fff3e0;color:#b45309;font-weight:800;padding:14px;border-radius:12px;text-align:center">Cet article est actuellement épuisé.</div>
+        <div style="margin-top:20px;background:#fff3e0;color:#b45309;font-weight:800;padding:14px;border-radius:12px;text-align:center">⛔ Cet article est actuellement épuisé.</div>
       <?php else: ?>
       <form id="orderForm" autocomplete="on">
         <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
@@ -62,9 +62,9 @@ include '../includes/header.php';
         </div>
         <label>Adresse de livraison <small style="text-transform:none;font-weight:400">(laisser vide = retrait sur place à l'événement)</small></label>
         <textarea name="adresse" rows="2" maxlength="300"></textarea>
-        <button class="art-btn" id="payBtn" type="submit">Payer <span id="total"><?= eur((int)$p['prix']) ?></span></button>
+        <button class="art-btn" id="payBtn" type="submit">💳 Payer <span id="total"><?= eur((int)$p['prix']) ?></span></button>
         <div class="art-err" id="err"></div>
-        <p style="text-align:center;font-size:12px;color:var(--text-gray);margin-top:12px">Paiement sécurisé par <strong>Stripe</strong> </p>
+        <p style="text-align:center;font-size:12px;color:var(--text-gray);margin-top:12px">Paiement sécurisé par <strong>Stripe</strong> 🔒</p>
       </form>
       <?php endif; ?>
     </div>

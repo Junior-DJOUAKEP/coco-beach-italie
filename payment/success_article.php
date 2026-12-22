@@ -33,7 +33,7 @@ include '../includes/header.php';
   <?php if ($order && $paid): ?>
     <div style="width:80px;height:80px;background:#D1FAE5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 24px">✅</div>
     <h1 style="font-family:'Bebas Neue',cursive;font-size:46px;color:var(--brown-dark);margin-bottom:8px">COMMANDE CONFIRMÉE !</h1>
-    <p style="color:var(--text-gray);margin-bottom:28px">Merci <?= h($order['prenom']) ?> Un email de confirmation vous a été envoyé (pensez aux spams).</p>
+    <p style="color:var(--text-gray);margin-bottom:28px">Merci <?= h($order['prenom']) ?> 🌴 Un email de confirmation vous a été envoyé (pensez aux spams).</p>
     <div style="background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:left">
       <?php foreach ([
         ['Commande n°', '#' . (int)$order['id']],

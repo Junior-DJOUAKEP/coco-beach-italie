@@ -5,7 +5,7 @@ $page_title   = 'À Propos';
 include '../includes/header.php';
 ?>
 <section class="page-hero">
-  <div class="page-hero-label"><i class=ico-sparkles></i> Notre histoire</div>
+  <div class="page-hero-label"><i class=ico-star></i> Notre histoire</div>
   <h1>À PROPOS</h1>
   <p>Plus qu'un événement, une expérience inoubliable !</p>
 </section>
@@ -38,17 +38,17 @@ include '../includes/header.php';
 
 <section class="section section-dark">
   <div class="container">
-    <div class="section-label" style="color:var(--orange-light)"><i class=ico-target></i> Ce que nous offrons</div>
+    <div class="section-label" style="color:var(--orange-light)"><i class=ico-trophy></i> Ce que nous offrons</div>
     <h2 class="section-title light">NOTRE CONCEPT</h2>
     <div class="concept-grid">
       <?php
       $concepts = [
         ['<i class=ico-music></i>','Musique','Live & DJ sets toute la journée avec des artistes de talent'],
         ['<i class=ico-gamepad></i>','Loisirs','Pour petits et grands : jeux, PlayStation, cartes, ludo'],
-        ['<i class=ico-heart></i>','Convivialité','Partage et bonne humeur dans une ambiance chaleureuse'],
+        ['<i class=ico-star></i>','Convivialité','Partage et bonne humeur dans une ambiance chaleureuse'],
         ['<i class=ico-beach></i>','Détente','Plage, soleil et fun — l\'été à son meilleur'],
-        ['<i class=ico-grill></i>','Braises','Grillades et saveurs pour régaler vos papilles'],
-        ['<i class=ico-wind></i>','Chicha','Espace chicha convivial pour se détendre entre amis'],
+        ['<i class=ico-cocktail></i>','Braises','Grillades et saveurs pour régaler vos papilles'],
+        ['<i class=ico-drop></i>','Chicha','Espace chicha convivial pour se détendre entre amis'],
         ['<i class=ico-mic></i>','Karaoké','Montez sur scène et montrez votre talent !'],
         ['<i class=ico-trophy></i>','Concours','Participez et tentez de remporter de beaux lots'],
       ];

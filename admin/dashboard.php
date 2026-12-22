@@ -1,7 +1,7 @@
 <?php
 require_once '../config.php';
 require_once __DIR__ . '/galerie_lib.php';
-if (!defined('ADMIN_PASSWORD')) define('ADMIN_PASSWORD', '');
+if (!defined('ADMIN_PASSWORD')) define('ADMIN_PASSWORD', 'CHANGEZ_MOI_dans_le_fichier_.env');
 if (empty($_SESSION['admin_logged_in'])) { header('Location: login.php'); exit; }
 header('Cache-Control: no-store, no-cache, must-revalidate');
 
@@ -41,10 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $titre = $actes[$slug]['info']['titre'] ?? $slug;
         if ($dir) {
             cib_rrmdir($dir);
-            header('Location: dashboard.php?msg=' . urlencode('✅ Édition « ' . $titre . ' » supprimée.'));
+            header('Location: dashboard.php?msg=' . urlencode('✓ Édition « ' . $titre . ' » supprimée.'));
             exit;
         }
-        $msg = '❌ Impossible de supprimer cette édition.';
+        $msg = '✕ Impossible de supprimer cette édition.';
     }
 
     if ($_POST['action'] === 'create_acte') {
@@ -57,15 +57,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $slug  = 'acte_' . str_pad((string)$num, 2, '0', STR_PAD_LEFT);
 
         if ($titre === '') {
-            $msg = '❌ Indique un titre pour cette édition.';
+            $msg = '✕ Indique un titre pour cette édition.';
         } elseif (isset($actes[$slug])) {
             $who = $actes[$slug]['info']['titre'] ?? $slug;
             $free = cib_next_numero(cib_used_numeros($actes));
-            $msg = '❌ Le numéro ' . $num . ' est déjà utilisé par « ' . $who . ' ». Le prochain numéro libre est ' . $free . '.';
+            $msg = '✕ Le numéro ' . $num . ' est déjà utilisé par « ' . $who . ' ». Le prochain numéro libre est ' . $free . '.';
         } else {
             $dir = $galerie_path . $slug;
             if (!mkdir($dir, 0755, true) && !is_dir($dir)) {
-                $msg = '❌ Impossible de créer le dossier. Vérifie les droits du dossier uploads/galerie.';
+                $msg = '✕ Impossible de créer le dossier. Vérifie les droits du dossier uploads/galerie.';
             } else {
                 file_put_contents($dir . '/acte_info.json', json_encode([
                     'titre'       => $titre,
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     'description' => $desc,
                     'slug'        => $slug,
                 ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
-                header('Location: dashboard.php?msg=' . urlencode('✅ ' . $titre . ' créé. Tu peux maintenant y ajouter des photos.'));
+                header('Location: dashboard.php?msg=' . urlencode('✓ ' . $titre . ' créé. Tu peux maintenant y ajouter des photos.'));
                 exit;
             }
         }
@@ -92,7 +92,7 @@ $nextNumero = cib_next_numero($usedNumeros);
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Dashboard Admin – Coco Italia Beach</title>
   <link rel="stylesheet" href="../assets/css/main.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f07b1d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E">
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Nunito',sans-serif;background:#f5e6c8;min-height:100vh;}
@@ -136,7 +136,7 @@ $nextNumero = cib_next_numero($usedNumeros);
 <div class="admin-body">
 
   <?php if ($msg): ?>
-  <div class="msg <?php echo strpos($msg,'✅') !== false ? 'ok' : 'err'; ?>"><?php echo htmlspecialchars($msg); ?></div>
+  <div class="msg <?php echo strpos($msg,'✓') !== false ? 'ok' : 'err'; ?>"><?php echo htmlspecialchars($msg); ?></div>
   <?php endif; ?>
 
   <div class="stats-grid">
@@ -151,7 +151,7 @@ $nextNumero = cib_next_numero($usedNumeros);
   </div>
 
   <div class="card">
-    <h2>➕ Créer une nouvelle édition</h2>
+    <h2><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M12 5v14M5 12h14"/></svg> Créer une nouvelle édition</h2>
     <form method="POST">
       <input type="hidden" name="action" value="create_acte">
       <div class="form-row">
@@ -187,31 +187,31 @@ $nextNumero = cib_next_numero($usedNumeros);
           <input type="text" name="description" placeholder="La première édition mémorable...">
         </div>
       </div>
-      <button type="submit" class="btn btn-orange">🌴 Créer cette édition</button>
+      <button type="submit" class="btn btn-orange"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M12 5v14M5 12h14"/></svg> Créer cette édition</button>
     </form>
   </div>
 
   <?php if (!empty($actes)): ?>
   <div class="card">
-    <h2>📂 Éditions existantes</h2>
+    <h2><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> Éditions existantes</h2>
     <div class="acte-list">
       <?php foreach ($actes as $slug => $acte): ?>
       <div class="acte-card">
-        <h3>🌴 <?php echo htmlspecialchars($acte['info']['titre'] ?? $slug); ?></h3>
+        <h3><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> <?php echo htmlspecialchars($acte['info']['titre'] ?? $slug); ?></h3>
         <div class="acte-meta">
           <?php if (preg_match('/^acte_(\d+)$/', $slug, $nm)): ?>
           <span style="display:inline-block;background:#f07b1d;color:white;font-size:0.68rem;font-weight:800;padding:2px 8px;border-radius:50px;margin-bottom:6px;">N° <?php echo (int)$nm[1]; ?></span><br>
           <?php endif; ?>
-          <?php if (!empty($acte['info']['date'])): ?>📅 <?php echo htmlspecialchars($acte['info']['date']); ?><br><?php endif; ?>
-          📸 <?php echo (int)$acte['count']; ?> photo(s)
+          <?php if (!empty($acte['info']['date'])): ?><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <?php echo htmlspecialchars($acte['info']['date']); ?><br><?php endif; ?>
+          <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg> <?php echo (int)$acte['count']; ?> photo(s)
         </div>
         <div class="acte-actions">
-          <a href="upload.php?acte=<?php echo urlencode($slug); ?>" class="btn btn-orange">📤 Ajouter photos</a>
-          <a href="manage.php?acte=<?php echo urlencode($slug); ?>" class="btn btn-outline">🗂️ Gérer</a>
+          <a href="upload.php?acte=<?php echo urlencode($slug); ?>" class="btn btn-orange"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg> Ajouter photos</a>
+          <a href="manage.php?acte=<?php echo urlencode($slug); ?>" class="btn btn-outline"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> Gérer</a>
           <form method="POST" style="display:inline;margin:0;" onsubmit="return confirm(<?php echo htmlspecialchars(json_encode('Supprimer définitivement « ' . ($acte['info']['titre'] ?? $slug) . ' » et ses ' . (int)$acte['count'] . ' photo(s) ? Cette action est irréversible.'), ENT_QUOTES); ?>);">
             <input type="hidden" name="action" value="delete_acte">
             <input type="hidden" name="slug" value="<?php echo htmlspecialchars($slug); ?>">
-            <button type="submit" class="btn btn-red">🗑️ Supprimer</button>
+            <button type="submit" class="btn btn-red"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg> Supprimer</button>
           </form>
         </div>
       </div>
@@ -221,7 +221,7 @@ $nextNumero = cib_next_numero($usedNumeros);
   <?php endif; ?>
 
   <div class="card">
-    <h2>🔑 Changer le mot de passe admin</h2>
+    <h2><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.8 7.8 5.5 5.5 0 017.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Changer le mot de passe admin</h2>
     <p style="font-size:0.85rem;color:#7a5000;margin-bottom:1rem;">Pour changer le mot de passe, ouvrir le fichier <code style="background:#f0e4d0;padding:2px 6px;border-radius:4px;">config.php</code> et modifier ou ajouter cette ligne :</p>
     <div style="background:#1a0800;color:#ffb347;padding:1rem 1.2rem;border-radius:10px;font-family:monospace;font-size:0.9rem;">
       define('ADMIN_PASSWORD', '<span style="color:#98ff98;">VotreNouveauMotDePasse</span>');

@@ -1,7 +1,7 @@
 <?php
 require_once '../config.php';
 require_once __DIR__ . '/galerie_lib.php';
-if (!defined('ADMIN_PASSWORD')) define('ADMIN_PASSWORD', '');
+if (!defined('ADMIN_PASSWORD')) define('ADMIN_PASSWORD', 'CHANGEZ_MOI_dans_le_fichier_.env');
 if (empty($_SESSION['admin_logged_in'])) { header('Location: login.php'); exit; }
 header('Cache-Control: no-store, no-cache, must-revalidate');
 
@@ -11,7 +11,7 @@ $acte_real = cib_safe_acte_dir($galerie_path, $acte_slug);
 $acte_dir = $acte_real ? ($acte_real . DIRECTORY_SEPARATOR) : '';
 
 if (!$acte_real) {
-    header('Location: dashboard.php?msg=' . urlencode('❌ Édition introuvable.'));
+    header('Location: dashboard.php?msg=' . urlencode('✕ Édition introuvable.'));
     exit;
 }
 
@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($seen === 0) {
             $errors[] = "Aucune photo n'est arrivée. Choisis tes images puis appuie sur Envoyer — ne rafraîchis pas la page avant.";
         } elseif ($uploaded > 0) {
-            $msg = '✅ ' . $uploaded . ' photo(s) ajoutée(s). Elles sont en ligne dans la galerie.';
+            $msg = '✓ ' . $uploaded . ' photo(s) ajoutée(s). Elles sont en ligne dans la galerie.';
         }
     }
 }
@@ -108,7 +108,7 @@ foreach (scandir($acte_dir) as $f) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Upload Photos – <?php echo htmlspecialchars($info['titre']); ?></title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f07b1d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E">
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Nunito',sans-serif;background:#f5e6c8;min-height:100vh;}
@@ -152,11 +152,11 @@ foreach (scandir($acte_dir) as $f) {
 <body>
 
 <nav class="admin-nav">
-  <h1>📤 Upload – <?php echo htmlspecialchars($info['titre']); ?></h1>
+  <h1><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg> Upload – <?php echo htmlspecialchars($info['titre']); ?></h1>
   <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
     <a href="dashboard.php">← Dashboard</a>
-    <a href="manage.php?acte=<?php echo urlencode($acte_slug); ?>">🗂️ Gérer</a>
-    <a href="logout.php">🚪 Quitter</a>
+    <a href="manage.php?acte=<?php echo urlencode($acte_slug); ?>"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> Gérer</a>
+    <a href="logout.php"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Quitter</a>
   </div>
 </nav>
 
@@ -169,22 +169,22 @@ foreach (scandir($acte_dir) as $f) {
   <?php if (!empty($errors)): ?>
   <div class="msg err">
     <?php foreach ($errors as $e): ?>
-    ⚠️ <?php echo htmlspecialchars($e); ?><br>
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> <?php echo htmlspecialchars($e); ?><br>
     <?php endforeach; ?>
   </div>
   <?php endif; ?>
 
   <!-- UPLOAD -->
   <div class="card">
-    <h2>📸 Ajouter des photos à : <?php echo htmlspecialchars($info['titre']); ?></h2>
+    <h2><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg> Ajouter des photos à : <?php echo htmlspecialchars($info['titre']); ?></h2>
     <?php if ($info['date']): ?>
-    <p style="font-size:0.85rem;color:#888;margin-bottom:1.2rem;">📅 <?php echo htmlspecialchars($info['date']); ?></p>
+    <p style="font-size:0.85rem;color:#888;margin-bottom:1.2rem;"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <?php echo htmlspecialchars($info['date']); ?></p>
     <?php endif; ?>
 
     <form method="POST" enctype="multipart/form-data" id="upload-form">
       <div class="drop-zone" id="drop-zone">
         <input type="file" id="file-input" multiple accept="image/*,.heic,.heif">
-        <div class="drop-icon">📷</div>
+        <div class="drop-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
         <div class="drop-title">Glissez vos photos ici</div>
         <div class="drop-sub">ou cliquez pour sélectionner · JPG, PNG, WEBP · Max 8 Mo par photo</div>
       </div>
@@ -193,7 +193,7 @@ foreach (scandir($acte_dir) as $f) {
       <div class="progress-bar" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
 
       <button type="submit" class="btn-upload" id="btn-upload" disabled>
-        📤 Envoyer les photos
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg> Envoyer les photos
       </button>
     </form>
   </div>
@@ -201,7 +201,7 @@ foreach (scandir($acte_dir) as $f) {
   <!-- PHOTOS EXISTANTES -->
   <?php if (!empty($existing)): ?>
   <div class="card">
-    <h2>🗂️ Photos publiées <span class="badge"><?php echo count($existing); ?></span></h2>
+    <h2><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> Photos publiées <span class="badge"><?php echo count($existing); ?></span></h2>
     <div class="existing-grid">
       <?php foreach ($existing as $img): ?>
       <div class="existing-item">
@@ -212,7 +212,7 @@ foreach (scandir($acte_dir) as $f) {
           <input type="hidden" name="back" value="upload.php">
           <input type="hidden" name="acte" value="<?php echo htmlspecialchars($acte_slug); ?>">
           <input type="hidden" name="file" value="<?php echo htmlspecialchars($img); ?>">
-          <button type="submit" class="existing-delete">🗑️ Supprimer cette photo</button>
+          <button type="submit" class="existing-delete"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg> Supprimer cette photo</button>
         </form>
       </div>
       <?php endforeach; ?>
@@ -220,7 +220,7 @@ foreach (scandir($acte_dir) as $f) {
   </div>
   <?php else: ?>
   <div class="card" style="text-align:center;padding:2.5rem;">
-    <div style="font-size:3rem;margin-bottom:0.8rem;">📭</div>
+    <div style="font-size:3rem;margin-bottom:0.8rem;"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.5-6.9A2 2 0 0016.8 4H7.2a2 2 0 00-1.7 1.1z"/></svg></div>
     <p style="color:#888;font-weight:600;">Aucune photo pour cette édition encore.<br>Ajoutez-en via le formulaire ci-dessus !</p>
   </div>
   <?php endif; ?>
@@ -246,8 +246,8 @@ function updateButton() {
   const n = items.length;
   btnUp.disabled = n === 0 || preparing > 0;
   if (preparing > 0) btnUp.textContent = '⏳ Préparation des photos…';
-  else if (n > 0) btnUp.textContent = '📤 Envoyer ' + n + ' photo' + (n > 1 ? 's' : '');
-  else btnUp.textContent = '📤 Envoyer les photos';
+  else if (n > 0) btnUp.textContent = ' Envoyer ' + n + ' photo' + (n > 1 ? 's' : '');
+  else btnUp.textContent = ' Envoyer les photos';
 }
 
 async function prepareFile(file) {
@@ -314,7 +314,7 @@ function renderPreviews() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'preview-remove';
-    btn.innerHTML = '✕';
+    btn.innerHTML = '';
     btn.onclick = () => { items = items.filter(x => x.id !== it.id); renderPreviews(); };
     div.appendChild(img);
     div.appendChild(btn);

@@ -12,17 +12,17 @@ include '../includes/header.php';
 
 <section class="section" style="background:var(--cream)">
   <div class="container">
-    <div class="section-label"><i class=ico-clipboard></i> Informations essentielles</div>
+    <div class="section-label">📋 Informations essentielles</div>
     <h2 class="section-title dark">L'ÉVÉNEMENT EN UN COUP D'ŒIL</h2>
     <div class="infos-grid">
       <?php
       $infos = [
-        ['<i class=ico-calendar></i>','Date','25 juillet 2026','Samedi — toute la journée'],
-        ['<i class=ico-location></i>','Lieu','Strada Traversetolo 349A','Parma, Italie'],
-        ['<i class=ico-clock></i>','Horaires','10h00','Ouverture des portes à 10h00'],
-        ['<i class=ico-ticket></i>','Tarifs','10€ / 15€ / 20€ · Enfant gratuit','Journée ou accès complet'],
-        ['<i class=ico-car></i>','Accès','Service de passagge disponible','Parking disponible sur place'],
-        ['<i class=ico-hotel></i>','Hébergement','B&B sur réservation','Plus d\'infos sur demande'],
+        ['📅','Date','25 juillet 2026','Samedi — toute la journée'],
+        ['📍','Lieu','Strada Traversetolo 349A','Parma, Italie'],
+        ['🕐','Horaires','10h00','Ouverture des portes à 10h00'],
+        ['🎟','Tarifs','10€ / 15€ / 20€ · Enfant gratuit','Journée ou accès complet'],
+        ['🚗','Accès','Service de passagge disponible','Parking disponible sur place'],
+        ['🏨','Hébergement','B&B sur réservation','Plus d\'infos sur demande'],
       ];
       foreach($infos as $i): ?>
       <div class="info-box">
@@ -40,17 +40,17 @@ include '../includes/header.php';
 
 <section class="section section-dark">
   <div class="container">
-    <div class="section-label" style="color:var(--orange-light)"><i class=ico-bag></i> Checklist</div>
+    <div class="section-label" style="color:var(--orange-light)">🎒 Checklist</div>
     <h2 class="section-title light">À PRÉVOIR</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px">
       <?php
       $items = [
-        ['<i class=ico-sun></i>','Crème solaire','Indispensable pour profiter du soleil toute la journée'],
-        ['<i class=ico-shirt></i>','Maillot de bain','Pour l\'ambiance plage et les activités'],
-        ['<i class=ico-smile></i>','Bonne humeur','L\'ingrédient principal pour une journée parfaite !'],
-        ['<i class=ico-bolt></i>','Énergie','Venez reposés — on va danser jusqu\'au bout !'],
-        ['<i class=ico-mobile></i>','Votre billet QR','Téléchargez votre billet PDF avant de venir'],
-        ['<i class=ico-drop></i>','S\'hydrater','Pensez à boire de l\'eau tout au long de la journée'],
+        ['☀️','Crème solaire','Indispensable pour profiter du soleil toute la journée'],
+        ['👙','Maillot de bain','Pour l\'ambiance plage et les activités'],
+        ['😄','Bonne humeur','L\'ingrédient principal pour une journée parfaite !'],
+        ['⚡','Énergie','Venez reposés — on va danser jusqu\'au bout !'],
+        ['📱','Votre billet QR','Téléchargez votre billet PDF avant de venir'],
+        ['💧','S\'hydrater','Pensez à boire de l\'eau tout au long de la journée'],
       ];
       foreach($items as $item): ?>
       <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(244,124,32,0.2);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start">
@@ -67,7 +67,7 @@ include '../includes/header.php';
 
 <section class="section" style="background:#fff">
   <div class="container">
-    <div class="section-label"><i class=ico-clock></i> Planning</div>
+    <div class="section-label">⏰ Planning</div>
     <h2 class="section-title dark">PROGRAMME DE LA JOURNÉE</h2>
     <div style="max-width:600px;margin-top:40px">
       <?php
@@ -96,11 +96,11 @@ include '../includes/header.php';
 
 <section class="section" style="background:var(--cream)">
   <div class="container">
-    <div class="section-label"><i class=ico-scroll></i> À savoir</div>
+    <div class="section-label">📜 À savoir</div>
     <h2 class="section-title dark">RÈGLEMENT</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px">
       <div style="background:#fff;border-radius:20px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,0.06)">
-        <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:var(--brown-dark);margin-bottom:16px">Autorisé</h3>
+        <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:var(--brown-dark);margin-bottom:16px">✅ Autorisé</h3>
         <ul style="display:flex;flex-direction:column;gap:10px">
           <?php foreach(['Appareil photo personnel','Petites enceintes discrètes','Pique-nique personnel','Enfants (avec adulte)','Animaux tenus en laisse'] as $it): ?>
           <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-gray)"><span style="color:#22c55e">✓</span><?= $it ?></li>
@@ -108,7 +108,7 @@ include '../includes/header.php';
         </ul>
       </div>
       <div style="background:#fff;border-radius:20px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,0.06)">
-        <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:var(--brown-dark);margin-bottom:16px">Non autorisé</h3>
+        <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:var(--brown-dark);margin-bottom:16px">❌ Non autorisé</h3>
         <ul style="display:flex;flex-direction:column;gap:10px">
           <?php foreach(['Armes de toute nature','Drones sans autorisation','Comportements agressifs','Revente non officielle de billets','Alcool apporté de l\'extérieur'] as $it): ?>
           <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-gray)"><span style="color:#ef4444">✗</span><?= $it ?></li>
@@ -121,8 +121,8 @@ include '../includes/header.php';
 
 <div class="cta-banner">
   <h2>On vous attend nombreux pour faire la fête ensemble !</h2>
-  <p><i class=ico-beach></i> 25 Juillet 2026 · Parma, Italie <i class=ico-beach></i></p>
-  <a href="billetterie.php" class="btn btn-white"><i class=ico-ticket></i> Réserver ma place</a>
+  <p>🌴 25 Juillet 2026 · Parma, Italie 🌴</p>
+  <a href="billetterie.php" class="btn btn-white">🎟 Réserver ma place</a>
 </div>
 
 <?php include '../includes/payment_modal.php'; ?>

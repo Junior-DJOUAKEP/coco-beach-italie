@@ -62,9 +62,9 @@ $authenticated = true;
 <?php if (true): ?>
 <div class="wrap">
     <div class="header">
-        <h1>🎟 Validation billets</h1>
+        <h1><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M3 9a2 2 0 010-0V6h18v3a2 2 0 000 6v3H3v-3a2 2 0 000-6z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg> Validation billets</h1>
         <div style="display:flex;gap:8px">
-            <a href="scan_stats.php" class="top-btn">📊 Stats</a>
+            <a href="scan_stats.php" class="top-btn"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M18 20V10M12 20V4M6 20v-6"/></svg> Stats</a>
             <a href="../admin/dashboard.php" class="top-btn">← Admin</a>
         </div>
     </div>
@@ -130,7 +130,7 @@ function showResult(res) {
 
     if (res.status === 'valid') {
         box.classList.add('valid');
-        icon.textContent  = '✅';
+        icon.textContent  = '✓';
         title.textContent = 'BILLET VALIDE';
         var d = res.data;
         var label = d.ticket_type === 'full' ? 'Entrée Toute la Journée' : 'Entrée Journée';
@@ -142,7 +142,7 @@ function showResult(res) {
         loadStats();
     } else if (res.status === 'already_used') {
         box.classList.add('already');
-        icon.textContent  = '⚠️';
+        icon.textContent  = '!';
         title.textContent = 'DÉJÀ UTILISÉ';
         var d = res.data;
         det.innerHTML =
@@ -151,12 +151,12 @@ function showResult(res) {
             row('Email', d.email);
     } else if (res.status === 'invalid') {
         box.classList.add('invalid');
-        icon.textContent  = '❌';
+        icon.textContent  = '✕';
         title.textContent = 'BILLET INVALIDE';
         det.innerHTML = '<p style="text-align:center;color:rgba(255,255,255,0.6);font-size:13px;margin-top:8px">' + (res.message || 'Code inconnu') + '</p>';
     } else {
         box.classList.add('invalid');
-        icon.textContent  = '❌';
+        icon.textContent  = '✕';
         title.textContent = 'ERREUR';
         det.innerHTML = '<p style="text-align:center;color:rgba(255,255,255,0.6);font-size:13px;margin-top:8px">' + (res.message || '') + '</p>';
     }

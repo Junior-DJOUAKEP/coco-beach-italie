@@ -28,9 +28,9 @@ define('STRIPE_SECRET_KEY',     $_ENV['STRIPE_SECRET_KEY']     ?? '');
 define('STRIPE_WEBHOOK_SECRET', $_ENV['STRIPE_WEBHOOK_SECRET'] ?? '');
 
 define('ADMIN_EMAIL',    $_ENV['ADMIN_EMAIL']    ?? '');
-define('TICKET_SECRET',  $_ENV['TICKET_SECRET']  ?? '');   // obligatoire : chaîne aléatoire longue
-define('SCAN_PASSWORD',  $_ENV['SCAN_PASSWORD']  ?? '');   // vide = accès scan désactivé
-define('ADMIN_PASSWORD', $_ENV['ADMIN_PASSWORD'] ?? '');   // vide = espace admin désactivé
+define('TICKET_SECRET',  $_ENV['TICKET_SECRET']  ?? 'fallback-secret');
+define('SCAN_PASSWORD',  $_ENV['SCAN_PASSWORD']  ?? 'staff2026');
+define('ADMIN_PASSWORD',  $_ENV['ADMIN_PASSWORD']  ?? 'CHANGEZ_MOI_dans_le_fichier_.env');
 
 define('MAIL_HOST',      $_ENV['MAIL_HOST']      ?? '');
 define('MAIL_PORT',      (int)($_ENV['MAIL_PORT'] ?? 465));

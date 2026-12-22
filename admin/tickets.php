@@ -98,9 +98,9 @@ $h = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
   <div class="card">
     <form class="bar" method="GET">
       <input type="text" name="q" value="<?= $h($q) ?>" placeholder="Rechercher : nom, email, téléphone, code…">
-      <button class="btn" type="submit">🔍 Chercher</button>
+      <button class="btn" type="submit"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg> Chercher</button>
       <a class="btn o" href="tickets.php">Réinitialiser</a>
-      <a class="btn o" href="tickets.php?export=1">⬇️ Export CSV</a>
+      <a class="btn o" href="tickets.php?export=1"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg> Export CSV</a>
     </form>
     <div class="wrap">
     <table>
@@ -114,14 +114,14 @@ $h = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
         <td><?= (int)$t['quantity'] ?></td>
         <td><?= number_format($t['amount'] / 100, 2, ',', ' ') ?> €</td>
         <td><?= $h($t['created_at']) ?></td>
-        <td><?php if ($t['used_at']): ?><span class="tag ok">✔ Utilisé</span><br><small><?= $h($t['used_at']) ?></small><?php else: ?><span class="tag no">En attente</span><?php endif; ?></td>
+        <td><?php if ($t['used_at']): ?><span class="tag ok">✓ Utilisé</span><br><small><?= $h($t['used_at']) ?></small><?php else: ?><span class="tag no">En attente</span><?php endif; ?></td>
         <td>
           <form method="POST" style="margin:0" onsubmit="return confirm('Confirmer ?');">
             <input type="hidden" name="code" value="<?= $h($t['code']) ?>">
             <?php if ($t['used_at']): ?>
-              <input type="hidden" name="action" value="reset"><button class="btn o s" type="submit">↺ Réactiver</button>
+              <input type="hidden" name="action" value="reset"><button class="btn o s" type="submit"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 102.1-9.4L1 10"/></svg> Réactiver</button>
             <?php else: ?>
-              <input type="hidden" name="action" value="mark_used"><button class="btn s" type="submit">✔ Valider</button>
+              <input type="hidden" name="action" value="mark_used"><button class="btn s" type="submit">✓ Valider</button>
             <?php endif; ?>
           </form>
         </td>

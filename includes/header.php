@@ -13,19 +13,19 @@ $R         = str_repeat('../', $_depth);
     <title><?= isset($page_title) ? htmlspecialchars($page_title).' — ' : '' ?>Coco Italia Beach · Parma 2026</title>
     <meta name="description" content="Grand événement Coco Italia Beach le 25 juillet 2026 à Parma. Music, Karaoké, Braises, Chicha.">
     
-    <link rel="icon" type="image/x-icon"    href="<?= $R ?>favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="<?= $R ?>favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="<?= $R ?>favicon-16x16.png">
+    <link rel="icon" type="image/x-icon"    href="<?= $R ?>favicon.ico?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?= $R ?>favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?= $R ?>favicon-16x16.png?v=3">
+    <link rel="apple-touch-icon" href="<?= $R ?>apple-touch-icon.png">
     <link rel="manifest" href="<?= $R ?>site.webmanifest">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <meta name="base-url" content="<?= $R ?>">
-    <link rel="stylesheet" href="<?= $R ?>assets/css/main.css?v=20261215">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="<?= $R ?>assets/css/main.css?v=6">
 </head>
-<body>
+<body class="pg-<?= htmlspecialchars($current_page ?? '') ?>">
 
 <nav class="navbar" id="navbar">
   <div class="nav-container">

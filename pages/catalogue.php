@@ -21,13 +21,13 @@ include '../includes/header.php';
   <div class="page-hero-bg"></div><div class="page-hero-overlay"></div>
   <div class="page-hero-content">
     <h1>CATALOGUE</h1>
-    <p>Les articles officiels Coco Italia Beach </p>
+    <p>Les articles officiels Coco Italia Beach <i class=ico-shirt></i></p>
   </div>
 </section>
 <section class="section" style="background:var(--cream);padding:3rem 5% 4rem">
   <?php if (!$products): ?>
     <div style="text-align:center;max-width:500px;margin:2rem auto">
-      
+      <div style="font-size:5rem;margin-bottom:1rem">🛍️</div>
       <h3 style="font-family:'Bebas Neue',cursive;font-size:30px;color:var(--brown);letter-spacing:2px;margin-bottom:10px">BIENTÔT DISPONIBLE</h3>
       <p style="color:#7a5000;line-height:1.8">Nos articles officiels (t-shirts, polos, casquettes…) arrivent très bientôt. Revenez nous voir !</p>
     </div>

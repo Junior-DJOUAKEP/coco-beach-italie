@@ -1,7 +1,7 @@
 <?php
 require_once '../config.php';
 require_once __DIR__ . '/galerie_lib.php';
-if (!defined('ADMIN_PASSWORD')) define('ADMIN_PASSWORD', '');
+if (!defined('ADMIN_PASSWORD')) define('ADMIN_PASSWORD', 'CHANGEZ_MOI_dans_le_fichier_.env');
 if (empty($_SESSION['admin_logged_in'])) { header('Location: login.php'); exit; }
 header('Cache-Control: no-store, no-cache, must-revalidate');
 
@@ -11,7 +11,7 @@ $acte_real    = cib_safe_acte_dir($galerie_path, $acte_slug);
 $acte_dir     = $acte_real ? ($acte_real . DIRECTORY_SEPARATOR) : '';
 
 if (!$acte_real) {
-    header('Location: dashboard.php?msg=' . urlencode('❌ Édition introuvable.'));
+    header('Location: dashboard.php?msg=' . urlencode('✕ Édition introuvable.'));
     exit;
 }
 
@@ -25,7 +25,7 @@ if (isset($_GET['msg'])) $msg = (string)$_GET['msg'];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete_acte') {
     $titre = $info['titre'] ?? $acte_slug;
     cib_rrmdir($acte_real);
-    header('Location: dashboard.php?msg=' . urlencode('✅ Édition « ' . $titre . ' » supprimée.'));
+    header('Location: dashboard.php?msg=' . urlencode('✓ Édition « ' . $titre . ' » supprimée.'));
     exit;
 }
 
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
     $info['description'] = trim($_POST['description'] ?? '');
     $info['slug']        = $acte_slug;
     file_put_contents($info_file, json_encode($info, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
-    $msg = '✅ Informations mises à jour !';
+    $msg = '✓ Informations mises à jour !';
 }
 
 $photos = [];
@@ -50,7 +50,7 @@ foreach (scandir($acte_dir) as $f) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Gérer – <?php echo htmlspecialchars($info['titre']); ?></title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f07b1d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E">
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Nunito',sans-serif;background:#f5e6c8;min-height:100vh;}
@@ -88,22 +88,22 @@ foreach (scandir($acte_dir) as $f) {
 <body>
 
 <nav class="admin-nav">
-  <h1>🗂️ <?php echo htmlspecialchars($info['titre']); ?></h1>
+  <h1><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> <?php echo htmlspecialchars($info['titre']); ?></h1>
   <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-    <a href="upload.php?acte=<?php echo urlencode($acte_slug); ?>">📤 Ajouter</a>
+    <a href="upload.php?acte=<?php echo urlencode($acte_slug); ?>"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg> Ajouter</a>
     <a href="dashboard.php">← Dashboard</a>
-    <a href="logout.php">🚪 Quitter</a>
+    <a href="logout.php"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Quitter</a>
   </div>
 </nav>
 
 <div class="body-wrap">
 
   <?php if ($msg): ?>
-  <div class="msg <?php echo strpos($msg,'✅')!==false?'ok':'err'; ?>"><?php echo htmlspecialchars($msg); ?></div>
+  <div class="msg <?php echo strpos($msg,'✓')!==false?'ok':'err'; ?>"><?php echo htmlspecialchars($msg); ?></div>
   <?php endif; ?>
 
   <div class="card">
-    <h2>✏️ Modifier les informations</h2>
+    <h2><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M17 3a2.8 2.8 0 114 4L7.5 20.5 2 22l1.5-5.5z"/></svg> Modifier les informations</h2>
     <form method="POST">
       <input type="hidden" name="action" value="update_info">
       <input type="hidden" name="acte" value="<?php echo htmlspecialchars($acte_slug); ?>">
@@ -119,28 +119,28 @@ foreach (scandir($acte_dir) as $f) {
       </div>
       <label>Description</label>
       <textarea name="description" placeholder="Description de cette édition..."><?php echo htmlspecialchars($info['description'] ?? ''); ?></textarea>
-      <button type="submit" class="btn btn-orange">💾 Sauvegarder</button>
+      <button type="submit" class="btn btn-orange"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> Sauvegarder</button>
     </form>
   </div>
 
   <div class="card">
     <h2>
-      📸 Photos publiées
+      <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg> Photos publiées
       <span class="stat-badge"><?php echo count($photos); ?> photo<?php echo count($photos)>1?'s':''; ?></span>
     </h2>
 
     <?php if (empty($photos)): ?>
     <div style="text-align:center;padding:2rem;color:#888;">
-      <div style="font-size:3rem;margin-bottom:0.8rem;">📭</div>
+      <div style="font-size:3rem;margin-bottom:0.8rem;"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.5-6.9A2 2 0 0016.8 4H7.2a2 2 0 00-1.7 1.1z"/></svg></div>
       <p style="font-weight:600;">Aucune photo encore.<br>
-        <a href="upload.php?acte=<?php echo urlencode($acte_slug); ?>" style="color:#f07b1d;font-weight:800;">➕ Ajouter des photos</a>
+        <a href="upload.php?acte=<?php echo urlencode($acte_slug); ?>" style="color:#f07b1d;font-weight:800;"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M12 5v14M5 12h14"/></svg> Ajouter des photos</a>
       </p>
     </div>
     <?php else: ?>
 
     <p style="font-size:0.85rem;color:#7a5000;margin-bottom:1rem;">Chaque photo a son bouton rouge : tu supprimes seulement celle-là, pas toute l'édition.</p>
     <div style="margin-bottom:1rem;">
-      <a href="upload.php?acte=<?php echo urlencode($acte_slug); ?>" class="btn btn-orange">📤 Ajouter des photos</a>
+      <a href="upload.php?acte=<?php echo urlencode($acte_slug); ?>" class="btn btn-orange"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg> Ajouter des photos</a>
     </div>
 
     <div class="photos-grid">
@@ -153,7 +153,7 @@ foreach (scandir($acte_dir) as $f) {
           <input type="hidden" name="back" value="manage.php">
           <input type="hidden" name="acte" value="<?php echo htmlspecialchars($acte_slug); ?>">
           <input type="hidden" name="file" value="<?php echo htmlspecialchars($img); ?>">
-          <button type="submit" class="photo-del-btn">🗑️ Supprimer cette photo</button>
+          <button type="submit" class="photo-del-btn"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg> Supprimer cette photo</button>
         </form>
       </div>
       <?php endforeach; ?>
@@ -162,14 +162,14 @@ foreach (scandir($acte_dir) as $f) {
   </div>
 
   <div class="card" style="border:2px solid #fed7d7;">
-    <h2 style="color:#c53030;">⚠️ Supprimer l'édition</h2>
+    <h2 style="color:#c53030;"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Supprimer l'édition</h2>
     <p style="font-size:0.88rem;color:#7a5000;margin-bottom:1rem;">
       Ça efface cette édition, son titre et toutes ses photos. Les autres éditions ne bougent pas.
     </p>
     <form method="POST" onsubmit="return confirm(<?php echo htmlspecialchars(json_encode('Supprimer définitivement « ' . ($info['titre'] ?? '') . ' » et ses ' . count($photos) . ' photo(s) ?'), ENT_QUOTES); ?>);">
       <input type="hidden" name="action" value="delete_acte">
       <input type="hidden" name="acte" value="<?php echo htmlspecialchars($acte_slug); ?>">
-      <button type="submit" class="btn btn-red">🗑️ Supprimer cette édition</button>
+      <button type="submit" class="btn btn-red"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.15em;flex:none"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg> Supprimer cette édition</button>
     </form>
   </div>
 

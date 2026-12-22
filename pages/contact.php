@@ -5,7 +5,7 @@ $page_title   = 'Contact';
 include '../includes/header.php';
 ?>
 <section class="page-hero">
-  <div class="page-hero-label"><i class=ico-mailbox></i> Contactez-nous</div>
+  <div class="page-hero-label">📬 Contactez-nous</div>
   <h1>CONTACT</h1>
   <p>Une question ? Contactez-nous !</p>
 </section>
@@ -15,7 +15,7 @@ include '../includes/header.php';
     <div class="contact-grid">
       <div class="contact-form-box">
         <h3>ÉCRIVEZ-NOUS</h3>
-        <div class="alert alert-success" id="contact-success">Message envoyé ! Nous vous répondrons rapidement.</div>
+        <div class="alert alert-success" id="contact-success">✅ Message envoyé ! Nous vous répondrons rapidement.</div>
         <div class="alert alert-error"   id="contact-error">Une erreur est survenue.</div>
         <form id="contact-form" novalidate>
           <div class="form-group">
@@ -41,17 +41,17 @@ include '../includes/header.php';
             <label class="form-label">Message *</label>
             <textarea class="form-input" name="message" rows="5" placeholder="Écrivez votre message ici..." required style="resize:vertical"></textarea>
           </div>
-          <button type="submit" class="btn-submit"><i class=ico-envelope></i> Envoyer le message</button>
+          <button type="submit" class="btn-submit">✉️ Envoyer le message</button>
         </form>
       </div>
 
       <div class="contact-info-box">
         <?php
         $coords = [
-          ['<i class=ico-envelope></i>','Email','serviceclientcocoitaliabeach@yahoo.com'],
-          ['<i class=ico-phone></i>','Téléphone / WhatsApp','+393479710169'],
-          ['<i class=ico-location></i>','Adresse événement','Strada Traversetolo 349A, Parma'],
-          ['<i class=ico-clock></i>','Disponibilité','Lun – Sam · 9h00 – 20h00'],
+          ['✉️','Email','serviceclientcocoitaliabeach@yahoo.com'],
+          ['📞','Téléphone / WhatsApp','+393479710169'],
+          ['📍','Adresse événement','Strada Traversetolo 349A, Parma'],
+          ['🕐','Disponibilité','Lun – Sam · 9h00 – 20h00'],
         ];
         foreach($coords as $c): ?>
         <div class="contact-info-item">
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function() {
         else { err.textContent = res.message||'Erreur.'; err.classList.add('show'); ok.classList.remove('show'); }
       })
       .catch(function(){ err.textContent='Erreur réseau.'; err.classList.add('show'); })
-      .finally(function(){ btn.disabled=false; btn.textContent='<i class=ico-envelope></i> Envoyer le message'; });
+      .finally(function(){ btn.disabled=false; btn.textContent='✉️ Envoyer le message'; });
   });
 });
 </script>

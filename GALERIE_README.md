@@ -14,7 +14,7 @@
 | `/admin/login.php` | Se connecter |
 | `/admin/dashboard.php` | Tableau de bord |
 
-**Mot de passe par défaut :** `CocoBEACH2026!`
+**Mot de passe par défaut :** `CHANGEZ_MOI_dans_le_fichier_.env`
 
 Pour le changer :
 1. Dans `.env` : `ADMIN_PASSWORD=TonNouveauMotDePasse`

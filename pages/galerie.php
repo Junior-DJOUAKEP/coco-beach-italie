@@ -49,7 +49,7 @@ include '../includes/header.php';
   <div class="page-hero-overlay"></div>
   <div class="page-hero-content">
     <h1>GALERIE</h1>
-    <p>Revivez les meilleurs moments de chaque édition <i class=ico-camera></i></p>
+    <p>Revivez les meilleurs moments de chaque édition 📸</p>
   </div>
 </section>
 
@@ -57,7 +57,7 @@ include '../includes/header.php';
 <section class="section" style="background:var(--cream);padding-bottom:1rem;">
   <div class="container" style="text-align:center;">
     <div style="display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:white;font-weight:800;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;padding:8px 20px;border-radius:50px;margin-bottom:1.2rem;">
-      <i class=ico-camera></i> Souvenirs
+      📸 Souvenirs
     </div>
     <h2 style="font-family:var(--font-title,sans-serif);font-size:2.2rem;color:var(--brown);letter-spacing:2px;margin-bottom:0.5rem;">NOS ÉDITIONS</h2>
     <p style="color:#7a5000;font-size:0.95rem;max-width:600px;margin:0 auto;">
@@ -70,7 +70,7 @@ include '../includes/header.php';
 <!-- Aucun acte encore -->
 <section class="section" style="background:var(--cream);text-align:center;padding:5rem 5%;">
   <div style="max-width:500px;margin:0 auto;">
-    <div style="font-size:5rem;margin-bottom:1.5rem;"><i class=ico-camera></i></div>
+    <div style="font-size:5rem;margin-bottom:1.5rem;">📷</div>
     <h3 style="font-family:var(--font-title,sans-serif);font-size:1.8rem;color:var(--brown);letter-spacing:2px;margin-bottom:1rem;">BIENTÔT DISPONIBLE</h3>
     <p style="color:#7a5000;line-height:1.8;">
       Les photos de nos éditions passées seront disponibles ici très prochainement.<br>
@@ -78,7 +78,7 @@ include '../includes/header.php';
     </p>
     <div style="margin-top:2rem;">
       <a href="billetterie.php" style="display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:white;font-weight:900;font-size:0.9rem;padding:13px 28px;border-radius:50px;text-decoration:none;">
-        <i class=ico-ticket></i> Réserver ma place
+        🎟️ Réserver ma place
       </a>
     </div>
   </div>
@@ -95,7 +95,7 @@ include '../includes/header.php';
          style="display:inline-flex;align-items:center;gap:6px;background:var(--sand);border:2px solid #e8d5b8;color:var(--brown);font-weight:800;font-size:0.82rem;padding:8px 18px;border-radius:50px;text-decoration:none;transition:all 0.2s;"
          onmouseover="this.style.borderColor='var(--orange)';this.style.color='var(--orange)'"
          onmouseout="this.style.borderColor='#e8d5b8';this.style.color='var(--brown)'">
-        <i class=ico-beach></i> <?php echo htmlspecialchars($acte['info']['titre']); ?>
+        🌴 <?php echo htmlspecialchars($acte['info']['titre']); ?>
         <span style="background:var(--orange);color:white;font-size:0.7rem;padding:2px 8px;border-radius:50px;">
           <?php echo count($acte['images']); ?> photos
         </span>
@@ -118,7 +118,7 @@ include '../includes/header.php';
         </h2>
         <?php if ($acte['info']['date']): ?>
         <span style="background:var(--orange);color:white;font-weight:800;font-size:0.78rem;letter-spacing:0.08em;padding:5px 14px;border-radius:50px;">
-          <i class=ico-calendar></i> <?php echo htmlspecialchars($acte['info']['date']); ?>
+          📅 <?php echo htmlspecialchars($acte['info']['date']); ?>
         </span>
         <?php endif; ?>
         <span style="background:var(--sand);border:2px solid #e8d5b8;color:var(--brown);font-weight:700;font-size:0.78rem;padding:5px 14px;border-radius:50px;">
@@ -151,7 +151,7 @@ include '../includes/header.php';
         <div style="position:absolute;inset:0;background:rgba(0,0,0,0);transition:background 0.2s;display:flex;align-items:center;justify-content:center;"
              onmouseover="this.style.background='rgba(240,123,29,0.3)'"
              onmouseout="this.style.background='rgba(0,0,0,0)'">
-          <span style="font-size:2rem;opacity:0;transition:opacity 0.2s;" class="zoom-icon"><i class=ico-search></i></span>
+          <span style="font-size:2rem;opacity:0;transition:opacity 0.2s;" class="zoom-icon">🔍</span>
         </div>
       </div>
       <?php endforeach; ?>
@@ -174,14 +174,14 @@ include '../includes/header.php';
 
 <!-- <div class="cta-strip">
   <h2>Rejoignez l'aventure !</h2>
-  <p><i class=ico-beach></i> Coco Italia Beach · 25 Juillet 2026 · Parma <i class=ico-beach></i></p>
-  <a href="billetterie.php" class="btn-cta"><i class=ico-ticket></i> Réserver ma place</a>
+  <p>🌴 Coco Italia Beach · 25 Juillet 2026 · Parma 🌴</p>
+  <a href="billetterie.php" class="btn-cta">🎟️ Réserver ma place</a>
 </div> -->
 
 <div class="cta-banner">
   <h2>Rejoignez l'aventure !</h2>
-  <p><i class=ico-beach></i> Coco Italia Beach · 25 Juillet 2026 · Parma <i class=ico-beach></i></p>
-  <a href="billetterie.php" class="btn btn-white"><i class=ico-ticket></i> Réserver ma place</a>
+  <p>🌴 Coco Italia Beach · 25 Juillet 2026 · Parma 🌴</p>
+  <a href="billetterie.php" class="btn btn-white">🎟 Réserver ma place</a>
 </div>
 
 <script>

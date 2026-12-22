@@ -3,7 +3,7 @@
   <div class="modal">
     <div class="modal-header">
       <div>
-        <div class="modal-title"><i class=ico-ticket></i> RÉSERVER UN BILLET</div>
+        <div class="modal-title">🎟 RÉSERVER UN BILLET</div>
         <div class="modal-subtitle">Paiement 100% sécurisé par Stripe</div>
       </div>
       <button class="modal-close" onclick="closePaymentModal()">✕</button>
@@ -60,7 +60,7 @@
         <div id="payment-errors" style="background:#FEE2E2;border:1px solid #FCA5A5;color:#DC2626;padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px;display:none"></div>
 
         <button type="submit" class="btn-pay" id="pay-btn">
-          <i class=ico-lock></i> Payer en toute sécurité
+          🔒 Payer en toute sécurité
         </button>
 
         <p style="text-align:center;font-size:11px;color:var(--text-gray);margin-top:12px">
@@ -126,14 +126,14 @@
               err.textContent = res.error || 'Erreur lors du paiement.';
               err.style.display = 'block';
               btn.disabled = false;
-              btn.innerHTML = '<i class=ico-lock></i> Payer en toute sécurité';
+              btn.innerHTML = '🔒 Payer en toute sécurité';
             }
           })
           .catch(function(){
             err.textContent = 'Erreur réseau. Veuillez réessayer.';
             err.style.display = 'block';
             btn.disabled = false;
-            btn.innerHTML = '<i class=ico-lock></i> Payer en toute sécurité';
+            btn.innerHTML = '🔒 Payer en toute sécurité';
           });
       });
     }

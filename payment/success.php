@@ -46,16 +46,16 @@ include '../includes/header.php';
   <div style="max-width:560px;width:100%;text-align:center">
     <div style="width:80px;height:80px;background:#D1FAE5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 24px;box-shadow:0 8px 24px rgba(34,197,94,0.3)">✅</div>
     <h1 style="font-family:'Bebas Neue',cursive;font-size:48px;color:var(--brown-dark);margin-bottom:8px">PAIEMENT RÉUSSI !</h1>
-    <p style="font-size:18px;color:var(--text-gray);margin-bottom:32px">Merci pour votre réservation <i class=ico-beach></i></p>
+    <p style="font-size:18px;color:var(--text-gray);margin-bottom:32px">Merci pour votre réservation 🌴</p>
 
     <?php if ($order): ?>
     <div style="background:#fff;border-radius:20px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,0.08);margin-bottom:32px;text-align:left">
-      <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:var(--brown-dark);margin-bottom:20px;text-align:center"><i class=ico-clipboard></i> RÉCAPITULATIF</h3>
+      <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:var(--brown-dark);margin-bottom:20px;text-align:center">📋 RÉCAPITULATIF</h3>
       <?php
       $rows = [
         ['Nom',          htmlspecialchars(($order['prenom']??'').' '.($order['nom']??''))],
         ['Email',        htmlspecialchars($order['email']??'')],
-        ['Billet', (function() use ($order) { $t = $order['ticket_type'] ?? ''; if ($t === 'full') return 'Entrée Toute la Journée'; if ($t === 'vip') return 'Accès Soirée'; return 'Entrée Journée'; })()],
+        ['Billet',       (function($t){ if($t==='full') return 'Entrée Toute la Journée'; if($t==='vip') return 'Accès Soirée'; return 'Entrée Journée'; })($order['ticket_type']??'')],
         ['Quantité',     ($order['quantity']??1).' billet(s)'],
         ['Total payé',   (($order['amount']??0)/100).'€'],
         ['Événement',    '25 juillet 2026 — Parma'],
@@ -71,7 +71,7 @@ include '../includes/header.php';
 
     <?php if ($ticket_code): ?>
     <div style="background:linear-gradient(135deg,var(--brown-dark),var(--brown));border-radius:20px;padding:28px;margin-bottom:24px">
-      <div style="font-size:32px;margin-bottom:12px"><i class=ico-ticket></i></div>
+      <div style="font-size:32px;margin-bottom:12px">🎟</div>
       <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:#fff;margin-bottom:12px">VOTRE CODE D'ENTRÉE</h3>
       <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:16px;font-size:28px;font-weight:900;letter-spacing:6px;color:#fff;font-family:monospace;margin-bottom:12px"><?= htmlspecialchars($ticket_code) ?></div>
       <p style="color:rgba(255,255,255,0.7);font-size:13px">Votre billet PDF a également été envoyé par email.<br>
@@ -79,7 +79,7 @@ include '../includes/header.php';
     </div>
     <?php else: ?>
     <div style="background:linear-gradient(135deg,var(--brown-dark),var(--brown));border-radius:20px;padding:28px;margin-bottom:24px">
-      <div style="font-size:32px;margin-bottom:12px"><i class=ico-envelope></i></div>
+      <div style="font-size:32px;margin-bottom:12px">📧</div>
       <h3 style="font-family:'Bebas Neue',cursive;font-size:24px;color:#fff;margin-bottom:8px">VOTRE BILLET PAR EMAIL</h3>
       <p style="color:rgba(255,255,255,0.7);font-size:14px;line-height:1.7">
         Votre billet PDF sera envoyé par email sous peu.<br>
@@ -89,14 +89,14 @@ include '../includes/header.php';
     <?php endif; ?>
 
     <div style="background:#FFF9F0;border:2px solid rgba(244,124,32,0.2);border-radius:16px;padding:20px;margin-bottom:32px">
-      <div style="font-size:24px;margin-bottom:8px"><i class=ico-location></i></div>
+      <div style="font-size:24px;margin-bottom:8px">📍</div>
       <strong style="color:var(--brown-dark)">Strada Traversetolo 349A, Parma</strong><br>
       <span style="font-size:13px;color:var(--text-gray)">Samedi 25 juillet 2026 · Ouverture 10h00</span>
     </div>
 
     <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
       <a href="<?= $R ?>index.php" class="btn btn-outline">← Retour à l'accueil</a>
-      <a href="<?= $R ?>pages/infos.php" class="btn btn-primary"><i class=ico-clipboard></i> Infos pratiques</a>
+      <a href="<?= $R ?>pages/infos.php" class="btn btn-primary">📋 Infos pratiques</a>
     </div>
   </div>
 </div>
